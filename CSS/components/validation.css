@@ -1,0 +1,29 @@
+/* Red Validation Status Box above Generate Button */
+.validation-status-box {
+  display: none;
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ff4d4d;
+  background: rgba(244, 63, 94, 0.1);
+  color: #ff4d4d;
+  font-family: "Fira Code", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow:
+    0 0 18px rgba(244, 63, 94, 0.35),
+    inset 0 0 10px rgba(244, 63, 94, 0.15);
+  transition: all 0.25s ease-in-out;
+}
+
+.validation-status-box.visible {
+  display: block;
+}
+
+body.light-theme .validation-status-box {
+  color: #e11d48;
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.08);
+}

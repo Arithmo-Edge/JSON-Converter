@@ -1,0 +1,85 @@
+.output-section {
+  flex: 1;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+
+.output-section.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.output-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.code-block-wrapper {
+  background: var(--code-bg);
+  border: 2px solid var(--secondary-neon);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--shadow-lime);
+  overflow-x: auto;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+pre {
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  color: #f3f4f6;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.output-utility-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+}
+
+.btn-copy {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid var(--primary-neon);
+  color: var(--primary-neon);
+}
+
+.btn-copy:hover {
+  background: var(--primary-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-cyan);
+}
+
+.btn-again {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+}
+
+body.light-theme .btn-again {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.btn-again:hover {
+  border-color: var(--text-main);
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+body.light-theme .btn-again:hover {
+  background: rgba(0, 0, 0, 0.1);
+}

@@ -28,6 +28,8 @@ Manually writing and formatting 10-problem JSON datasets by hand is error-prone�
   Every question requires a `Solve Hint` explaining the key insight or solution path with a strict **minimum of 60 characters** (trimmed) and no upper limit, complete with a live character counter (`0 / 60 min chars`) that turns green once `>= 60` characters are reached.
 - **Automated Plain-Math to LaTeX Conversion:**
   Automatically converts plain-text mathematical expressions into KaTeX-ready `statement_latex` strings—handling fractions (`(a)/(b)` → `\frac{a}{b}`), square roots (`sqrt(x)` → `\sqrt{x}`), multi-character and parenthesized exponents (`2^12` → `2^{12}`, `x^(n+1)` → `x^{n+1}`), and relational operators (`<=`, `>=`, `!=` → `\le`, `\ge`, `\ne`) wrapped in `$...$`.
+- **Live KaTeX Math Preview & Auto-Save Drafts:**
+  Each question card renders a real-time KaTeX math preview directly beneath its statement input, supports collapsible card toggles (`Collapse All Valid ▲` / `Expand All ▼`), persists in-progress work automatically to `localStorage` (`arithmo_edge_draft_v1`), and tracks completion via a floating sticky progress pill.
 - **5-Second Compilation Overlay & Zero-Friction Export:**
   Displays a dual circular + linear 5-second compilation overlay with an **Abort Compilation** control, followed by one-click **Copy to Clipboard** and deterministic **Download `.json`** export with sanitized filenames (`<Segment>_<Hub>_<Set_ID>.json`).
 
@@ -98,44 +100,64 @@ Every compiled payload conforms to **Schema v1.2**:
 2. **Author Part 2 — Golden Problem Matrix (10 Questions Required):**
    - Click **`+ Add Question`** until all 10 question cards (`Question #1` – `Question #10`) are present.
    - For each question, fill out:
-     1. **Question Statement** (must be unique across all 10 problems).
+     1. **Question Statement** (with live KaTeX math preview; must be unique across all 10 problems).
      2. **Problem Tags** (type a tag word and press **`Space`** to create a tag pill; at least 1 pill required).
      3. **Single-Value Answer** (exact canonical answer).
      4. **Solve Hint** (at least 60 characters; watch the live counter turn green).
 3. **Verify Validation Status:**
-   - Monitor the validation bar above the action buttons. Once all metadata and all 10 questions pass validation, the red status box disappears and **`GENERATE GOLDEN JSON ⚡`** turns green.
+   - Monitor the floating sticky progress pill or the validation bar above the action buttons. Once all metadata and all 10 questions pass validation, the red status box disappears and **`GENERATE GOLDEN JSON ⚡`** turns green.
 4. **Compile & Export:**
    - Click **`GENERATE GOLDEN JSON ⚡`** and confirm compilation to run the 5-second progress loader (or click **`ABORT COMPILATION 🛑`** to cancel).
    - Inspect the compiled JSON output, then click **`COPY TO CLIPBOARD 📋`** or **`DOWNLOAD .JSON ⬇️`** to save the sanitized `.json` file. Click **`REGENERATE 🔄`** to return to the editor.
 
 ---
 
-## 5. Project Structure (Native ES Modules)
+## 5. Project Structure (Modular Assets, CSS & Native ES6 Modules)
 
-The application is built with zero build tools or bundlers, using dynamic DOM rendering and clean Native ES Modules directly supported by modern browsers and GitHub Pages:
+The application is built with zero build tools or bundlers, using organized assets, cascading modular CSS, dynamic DOM rendering, and Native ES6 Modules directly supported by modern browsers and GitHub Pages:
 
 ```text
 JSON-Converter/
-├── index.html                      # Minimal entry point (SEO metadata, #app mount, ES module script)
-├── favicon.jpg                     # Application icon & social card image
+├── index.html                          # Minimal entry point (SEO, Open Graph, JSON-LD, KaTeX CDN, CSS/main.css, #app, JS/main.js)
+├── README.md                           # Application documentation
+├── assets/
+│   └── icons/
+│       └── favicon.jpg                 # Application icon & social card image
 ├── CSS/
-│   └── style.css                   # Cyberpunk dark & clean light theme styles
-├── JS/
-│   ├── main.js                     # Application entry point & bootstrapper
-│   ├── config/
-│   │   └── constants.js            # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, hubs, segments, status pools)
-│   ├── ui/
-│   │   ├── layoutRenderer.js       # Dynamically builds Header, Mobile Drawer, Form Fieldsets, Output Card, Loader Overlay & Footer
-│   │   ├── questionCard.js         # Builds Question Cards, GitHub-style Tag Chip inputs, Solve Hint live counters & auto-reindexing
-│   │   └── themeAndNav.js          # Handles Light/Dark theme persistence & Mobile Hamburger drawer interactions
-│   ├── core/
-│   │   ├── draftManager.js         # Debounced localStorage auto-save, draft restoration & header badge pulse
-│   │   ├── validator.js            # Real-time form validation engine (metadata, conditional custom segment, tag chips, 60-char solve hints, duplicate detection & red status box)
-│   │   └── latexConverter.js       # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
-│   └── engine/
-│       ├── compiler.js             # 5-second dual-progress loader animation, abort protocol & Schema v1.2 JSON payload builder
-│       └── exportActions.js        # Clipboard copy, sanitized .json file download, Regenerate & Refresh All reset controls
-└── README.md                       # Application documentation
+│   ├── main.css                        # Master stylesheet importing sub-stylesheets in strict cascade order
+│   ├── base/
+│   │   ├── variables.css               # Dark cyberpunk & light theme CSS custom properties
+│   │   └── reset.css                   # Box-sizing reset, themed scrollbars, body & ambient cyber grid
+│   ├── layout/
+│   │   ├── header.css                  # Sticky header, status/draft badges, theme toggle & mobile drawer
+│   │   ├── container.css               # Main container layout, limit banner & form section wrapper
+│   │   └── footer.css                  # Footer typography & spacing
+│   ├── components/
+│   │   ├── forms.css                   # Fieldsets, inputs, selects, textareas & validation border states
+│   │   ├── tagChips.css                # GitHub-style tag chip container, pills & remove buttons
+│   │   ├── questionCard.css            # Micro-labels, solve hint counters, KaTeX preview & collapsible cards
+│   │   ├── validation.css              # Red validation status banner
+│   │   ├── buttons.css                 # Dynamic row controls & primary/refresh action buttons
+│   │   ├── output.css                  # Compiled JSON output card & export utility buttons
+│   │   ├── loader.css                  # 5-second dual-progress loader overlay & abort button
+│   │   └── stickyPill.css              # Floating sticky matrix progress pill
+│   └── responsive/
+│       └── breakpoints.css             # Tablet & mobile responsive overrides
+└── JS/
+    ├── main.js                         # Application entry point & bootstrapper
+    ├── config/
+    │   └── constants.js                # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, hubs, segments, status pools)
+    ├── ui/
+    │   ├── layoutRenderer.js           # Dynamically builds Header, Mobile Drawer, Form Fieldsets, Output Card, Loader & Footer
+    │   ├── questionCard.js             # Builds Question Cards, Tag Chip inputs, KaTeX Live Preview & Solve Hint counters
+    │   └── themeAndNav.js              # Handles Light/Dark theme persistence & Mobile Hamburger drawer interactions
+    ├── core/
+    │   ├── draftManager.js             # Debounced localStorage auto-save, draft restoration & header badge pulse
+    │   ├── validator.js                # Real-time form validation engine, sticky progress & duplicate detection
+    │   └── latexConverter.js           # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
+    └── engine/
+        ├── compiler.js                 # 5-second dual-progress loader animation, abort protocol & Schema v1.2 builder
+        └── exportActions.js            # Clipboard copy, .json download, batch collapse, Regenerate & Refresh All controls
 ```
 
 ---

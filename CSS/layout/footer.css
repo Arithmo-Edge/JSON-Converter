@@ -1,0 +1,14 @@
+footer {
+  padding: 24px 20px 76px 20px;
+  border-top: 1px solid var(--footer-border);
+  text-align: center;
+  font-family: "Fira Code", monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-top: auto;
+}
+
+footer p {
+  letter-spacing: 0.5px;
+}
