@@ -1,0 +1,450 @@
+/* Form Section Shell, Fieldsets, Liquid Cylinder Inputs, Buttons & Validation Banner */
+.form-section {
+  flex: 1;
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease-in-out;
+}
+
+body.light-theme .form-section {
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+.form-section.blurred {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
+fieldset {
+  border: 1px solid rgba(168, 85, 247, 0.24);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background: var(--fieldset-bg);
+  transition: all 0.3s ease-in-out;
+}
+
+fieldset:hover {
+  border-color: rgba(168, 85, 247, 0.42);
+}
+
+legend {
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-neon);
+  padding: 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.input-group:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Glassmorphic Liquid-Filling Cylinder Input Vessels */
+input[type="text"],
+input[type="url"],
+select,
+textarea {
+  --fill-percent: 0%;
+  width: 100%;
+  background-color: var(--input-bg);
+  background-image: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.92) 0px,
+    rgba(168, 85, 247, 0.88) 2px,
+    rgba(56, 189, 248, 0.25) 3px,
+    rgba(168, 85, 247, 0.28) 50%,
+    rgba(16, 185, 129, 0.32) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 100% var(--fill-percent, 0%);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow:
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow);
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="url"]::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Solve Hint early fill hue shift (0% - 49%) */
+textarea.q-solve-hint-input[data-fill-stage="low"] {
+  background-image: linear-gradient(
+    180deg,
+    rgba(244, 63, 94, 0.9) 0px,
+    rgba(168, 85, 247, 0.85) 2px,
+    rgba(244, 63, 94, 0.22) 3px,
+    rgba(168, 85, 247, 0.26) 55%,
+    rgba(56, 189, 248, 0.24) 100%
+  );
+}
+
+/* Locked Read-Only Cyber Input Box */
+input[readonly].locked-mode-field {
+  font-family: "Fira Code", monospace;
+  font-weight: 700;
+  color: var(--primary-neon);
+  border-color: rgba(168, 85, 247, 0.45);
+  background-color: rgba(168, 85, 247, 0.08);
+  background-image: linear-gradient(
+    180deg,
+    rgba(168, 85, 247, 0.18) 0%,
+    rgba(168, 85, 247, 0.06) 100%
+  );
+  background-size: 100% 100%;
+  box-shadow:
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 0 10px rgba(168, 85, 247, 0.15);
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+  letter-spacing: 0.5px;
+}
+
+select {
+  color-scheme: dark;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+body.light-theme select {
+  color-scheme: light;
+}
+
+select option {
+  background-color: var(--select-option-bg);
+  color: var(--text-main);
+  padding: 10px 14px;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: var(--primary-neon);
+  color: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-neon);
+  box-shadow:
+    var(--shadow-cyan),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow);
+  background-color: var(--input-bg);
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--alert-neon) !important;
+  box-shadow:
+    0 0 12px rgba(244, 63, 94, 0.35),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow) !important;
+}
+
+/* Distinct Full-Cylinder Valid State (100% Emerald-Teal Luminous Fill) */
+input.valid,
+select.valid,
+textarea.valid,
+.tag-chip-container.valid {
+  background-color: var(--input-valid-bg) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(52, 211, 153, 0.95) 0px,
+    rgba(16, 185, 129, 0.88) 2px,
+    rgba(16, 185, 129, 0.24) 3px,
+    rgba(20, 184, 166, 0.2) 55%,
+    rgba(16, 185, 129, 0.3) 100%
+  ) !important;
+  background-size: 100% 100% !important;
+  border-color: #10b981 !important;
+  box-shadow:
+    0 0 14px rgba(16, 185, 129, 0.25),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow) !important;
+}
+
+body.light-theme input.valid,
+body.light-theme select.valid,
+body.light-theme textarea.valid,
+body.light-theme .tag-chip-container.valid {
+  background-color: var(--input-valid-bg) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(5, 150, 105, 0.85) 0px,
+    rgba(16, 185, 129, 0.75) 2px,
+    rgba(5, 150, 105, 0.14) 3px,
+    rgba(20, 184, 166, 0.12) 55%,
+    rgba(5, 150, 105, 0.2) 100%
+  ) !important;
+  border-color: var(--secondary-neon) !important;
+  box-shadow:
+    0 0 12px rgba(5, 150, 105, 0.2),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow) !important;
+}
+
+.tag-chip-container.invalid {
+  border-color: var(--alert-neon) !important;
+  box-shadow:
+    0 0 12px rgba(244, 63, 94, 0.35),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow) !important;
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  color: var(--alert-neon);
+  font-family: "Fira Code", monospace;
+  display: none;
+  margin-top: 2px;
+}
+
+/* Red Validation Status Box above Generate Button */
+.validation-status-box {
+  display: none;
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ff4d4d;
+  background: rgba(244, 63, 94, 0.1);
+  color: #ff4d4d;
+  font-family: "Fira Code", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow:
+    0 0 18px rgba(244, 63, 94, 0.35),
+    inset 0 0 10px rgba(244, 63, 94, 0.15);
+  transition: all 0.25s ease-in-out;
+}
+
+.validation-status-box.visible {
+  display: block;
+}
+
+body.light-theme .validation-status-box {
+  color: #e11d48;
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.08);
+}
+
+/* Dynamic Row Wrapper & Neon Action Button System */
+.css-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.css-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  animation: fadeInRow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.css-input-row input[type="text"] {
+  flex: 1;
+}
+
+.btn-remove-css {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid var(--alert-neon);
+  border-radius: 6px;
+  color: var(--alert-neon);
+  font-family: "Fira Code", monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease-in-out;
+  box-shadow: inset 0 0 8px rgba(244, 63, 94, 0.2);
+}
+
+.btn-remove-css:hover {
+  background: var(--alert-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-red);
+  transform: scale(1.05);
+}
+
+.btn-add-css {
+  font-family: "Fira Code", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px dashed var(--primary-neon);
+  background: rgba(168, 85, 247, 0.05);
+  color: var(--primary-neon);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease-in-out;
+  align-self: flex-start;
+}
+
+.btn-add-css:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-style: solid;
+  box-shadow: var(--shadow-cyan);
+  transform: translateY(-1px);
+}
+
+/* Dynamic Grid Buttons */
+.action-button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn {
+  font-family: "Fira Code", monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 16px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* Cyberpunk Ghost Look for Disabled State with #0D1117 contrast */
+.btn-primary:disabled {
+  background: #0d1117;
+  border: 1px dashed var(--alert-neon);
+  color: #ff6b8b;
+  cursor: not-allowed;
+  box-shadow: inset 0 0 10px rgba(244, 63, 94, 0.2);
+  opacity: 0.9;
+}
+
+body.light-theme .btn-primary:disabled {
+  background: #0d1117;
+  color: #ff6b8b;
+  border-color: var(--alert-neon);
+}
+
+.btn-primary.valid-ready:not(:disabled) {
+  background: var(--secondary-neon);
+  border: 1px solid var(--secondary-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-lime);
+}
+
+.btn-primary.valid-ready:not(:disabled):hover {
+  background: #0ea572;
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+}
+
+.btn-refresh {
+  border: 1px solid var(--primary-neon);
+  background: transparent;
+  color: var(--primary-neon);
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.1);
+}
+
+.btn-refresh:hover {
+  background: var(--primary-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-cyan);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .action-button-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+}

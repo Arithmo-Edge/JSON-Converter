@@ -1,0 +1,68 @@
+@property --fill-percent {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+:root {
+  --bg-color: #06050a;
+  --card-bg: rgba(19, 17, 28, 0.82);
+  --select-option-bg: #13111c;
+  --primary-neon: #a855f7;
+  --secondary-neon: #10b981;
+  --alert-neon: #f43f5e;
+  --text-main: #f8fafc;
+  --text-muted: #9ca3af;
+  --border-color: rgba(168, 85, 247, 0.3);
+  --border-focus: #a855f7;
+  --shadow-cyan: 0 0 15px rgba(168, 85, 247, 0.4);
+  --shadow-lime: 0 0 20px rgba(16, 185, 129, 0.5);
+  --shadow-red: 0 0 25px rgba(244, 63, 94, 0.6);
+  --grid-line-color: rgba(168, 85, 247, 0.04);
+  --ambient-glow-1: rgba(168, 85, 247, 0.14);
+  --ambient-glow-2: rgba(56, 189, 248, 0.09);
+  --header-bg: rgba(13, 11, 20, 0.84);
+  --fieldset-bg: rgba(10, 9, 16, 0.48);
+  --code-bg: #050408;
+  --footer-border: rgba(168, 85, 247, 0.32);
+  --input-bg: rgba(20, 17, 34, 0.85);
+  --input-border: rgba(168, 85, 247, 0.4);
+  --input-valid-bg: rgba(16, 185, 129, 0.16);
+  --input-highlight: rgba(255, 255, 255, 0.12);
+  --input-depth-shadow: rgba(0, 0, 0, 0.45);
+  --scrollbar-track: #06050a;
+  --scrollbar-thumb: rgba(168, 85, 247, 0.45);
+  --scrollbar-thumb-hover: #a855f7;
+}
+
+:root.light-theme,
+body.light-theme {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --select-option-bg: #ffffff;
+  --primary-neon: #7c3aed;
+  --secondary-neon: #059669;
+  --alert-neon: #e11d48;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: rgba(124, 58, 237, 0.25);
+  --border-focus: #7c3aed;
+  --shadow-cyan: 0 0 15px rgba(124, 58, 237, 0.25);
+  --shadow-lime: 0 0 20px rgba(5, 150, 105, 0.3);
+  --shadow-red: 0 0 25px rgba(225, 29, 72, 0.3);
+  --grid-line-color: rgba(124, 58, 237, 0.06);
+  --ambient-glow-1: rgba(124, 58, 237, 0.05);
+  --ambient-glow-2: rgba(56, 189, 248, 0.04);
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --fieldset-bg: rgba(241, 245, 249, 0.65);
+  --code-bg: #0f172a;
+  --footer-border: rgba(124, 58, 237, 0.22);
+  --input-bg: #f8fafc;
+  --input-border: rgba(124, 58, 237, 0.32);
+  --input-valid-bg: rgba(5, 150, 105, 0.12);
+  --input-highlight: rgba(255, 255, 255, 0.85);
+  --input-depth-shadow: rgba(15, 23, 42, 0.12);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: rgba(124, 58, 237, 0.35);
+  --scrollbar-thumb-hover: #7c3aed;
+}

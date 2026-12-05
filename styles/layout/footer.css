@@ -1,0 +1,86 @@
+/* Clean 4-Line Centered Studio Footer */
+footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 28px 24px 84px 24px;
+  border-top: 1px solid var(--footer-border);
+  background: linear-gradient(
+    180deg,
+    rgba(19, 17, 28, 0.72) 0%,
+    rgba(6, 5, 10, 0.96) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 -8px 28px rgba(168, 85, 247, 0.08);
+  font-family: "Fira Code", monospace;
+  color: var(--text-muted);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+body.light-theme footer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(241, 245, 249, 0.98) 100%
+  );
+  box-shadow: 0 -6px 24px rgba(124, 58, 237, 0.06);
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.footer-line {
+  line-height: 1.45;
+}
+
+.footer-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-main);
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+body.light-theme .footer-title {
+  text-shadow: 0 0 10px rgba(124, 58, 237, 0.14);
+}
+
+.footer-powered {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--primary-neon);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+}
+
+body.light-theme .footer-powered {
+  text-shadow: none;
+}
+
+.footer-author {
+  font-size: 0.74rem;
+  letter-spacing: 0.4px;
+  color: var(--text-main);
+  opacity: 0.86;
+}
+
+.footer-copyright {
+  font-size: 0.72rem;
+  letter-spacing: 0.35px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 24px 16px 86px 16px;
+  }
+}

@@ -1,0 +1,345 @@
+/* Persistent Micro-Labels Above Question Inputs */
+.q-field-micro-label {
+  display: block;
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--primary-neon);
+  opacity: 0.88;
+  margin-top: 8px;
+  margin-bottom: 5px;
+}
+
+.q-field-micro-label--first {
+  margin-top: 0;
+}
+
+/* GitHub-Style Interactive Tag Chips Container (Liquid Cylinder Vessel) */
+.tag-chip-container {
+  --fill-percent: 0%;
+  width: 100%;
+  min-height: 46px;
+  background-color: var(--input-bg);
+  background-image: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.92) 0px,
+    rgba(168, 85, 247, 0.88) 2px,
+    rgba(56, 189, 248, 0.25) 3px,
+    rgba(168, 85, 247, 0.28) 50%,
+    rgba(16, 185, 129, 0.32) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 100% var(--fill-percent, 0%);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  cursor: text;
+  margin-bottom: 8px;
+  box-shadow:
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow);
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tag-chip-container:focus-within {
+  border-color: var(--primary-neon);
+  box-shadow:
+    var(--shadow-cyan),
+    inset 0 1px 1px var(--input-highlight),
+    inset 0 -2px 6px var(--input-depth-shadow);
+  background-color: var(--input-bg);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 12px;
+  border-radius: 9999px;
+  font-family: "Fira Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #f3e8ff;
+  background: rgba(168, 85, 247, 0.22);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  box-shadow: inset 0 0 8px rgba(168, 85, 247, 0.14);
+  user-select: none;
+  animation: fadeInRow 0.18s ease-out;
+}
+
+body.light-theme .tag-chip {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: none;
+}
+
+.tag-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(168, 85, 247, 0.25);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.tag-chip-remove:hover {
+  background: var(--alert-neon);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.tag-chip-container .tag-chip-input {
+  flex: 1;
+  min-width: 180px;
+  width: auto;
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  padding: 4px 2px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  box-shadow: none;
+}
+
+.tag-chip-container .tag-chip-input:focus {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  background-image: none;
+}
+
+.tag-chip-container .tag-chip-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Solve Hint Field & Live Character Counter */
+.q-solve-hint-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.q-solve-hint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.q-solve-hint-header .q-field-micro-label {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.q-hint-counter {
+  font-family: "Fira Code", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.q-hint-counter.under-min {
+  color: var(--alert-neon);
+}
+
+.q-hint-counter.met-min {
+  color: var(--secondary-neon);
+}
+
+.q-solve-hint-input {
+  min-height: 84px;
+}
+
+/* Live KaTeX Math Preview Box */
+.latex-live-preview {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px dashed rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.08);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.25s ease;
+}
+
+body.light-theme .latex-live-preview {
+  background: rgba(124, 58, 237, 0.05);
+  border-color: rgba(124, 58, 237, 0.3);
+  color: var(--text-main);
+}
+
+.latex-preview-tag {
+  font-family: "Fira Code", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--primary-neon);
+  opacity: 0.85;
+}
+
+.latex-preview-content {
+  word-break: break-word;
+}
+
+.latex-preview-placeholder {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+/* Problem Sequence Header & Batch Collapse/Expand Controls */
+.problem-sequence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.problem-sequence-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sequence-batch-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-mini-control {
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: rgba(168, 85, 247, 0.08);
+  color: var(--primary-neon);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-mini-control:hover {
+  border-color: var(--primary-neon);
+  background: rgba(168, 85, 247, 0.18);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+}
+
+/* Collapsible Question Card Header & Summary */
+.question-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.question-row.collapsed .question-card-header {
+  margin-bottom: 0;
+}
+
+.question-header-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.question-collapsed-summary {
+  display: none;
+  font-family: "Fira Code", monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.question-row.collapsed .question-collapsed-summary {
+  display: inline-block;
+}
+
+.question-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-collapse-question {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: rgba(168, 85, 247, 0.08);
+  color: var(--primary-neon);
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-collapse-question:hover {
+  border-color: var(--primary-neon);
+  background: rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+.question-card-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.question-row.collapsed .question-card-body {
+  display: none;
+}
