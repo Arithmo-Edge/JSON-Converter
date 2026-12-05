@@ -1,3 +1,4 @@
+import { clearDraft } from "../core/draftManager.js";
 import {
   checkFormValidation,
   syncRoundMode,
@@ -5,7 +6,26 @@ import {
 } from "../core/validator.js";
 import { initializeQuestions } from "../ui/questionCard.js";
 
-export function initExportActions(refs, state) {
+export function initExportActions(refs, state, draftSaver) {
+  // Batch Collapse All Valid & Expand All Controls
+  refs.btnCollapseValid.addEventListener("click", () => {
+    const rows = refs.questionInputWrapper.querySelectorAll(".question-row");
+    rows.forEach((row) => {
+      if (row.dataset.valid === "true" && typeof row.setCollapsed === "function") {
+        row.setCollapsed(true);
+      }
+    });
+  });
+
+  refs.btnExpandAll.addEventListener("click", () => {
+    const rows = refs.questionInputWrapper.querySelectorAll(".question-row");
+    rows.forEach((row) => {
+      if (typeof row.setCollapsed === "function") {
+        row.setCollapsed(false);
+      }
+    });
+  });
+
   // Real-time Refresh All Reset Control
   refs.btnRefreshAll.addEventListener("click", () => {
     const hasMetaValue =
@@ -34,6 +54,11 @@ export function initExportActions(refs, state) {
     );
     if (!refreshConfirmed) return;
 
+    if (draftSaver) {
+      draftSaver.cancelPendingSave();
+    }
+    clearDraft(refs);
+
     refs.hub.value = "";
     refs.hub.classList.remove("valid", "invalid");
     refs.roundInfo.value = "";
@@ -58,6 +83,7 @@ export function initExportActions(refs, state) {
       questionCounterHint: refs.questionCounterHint,
       btnAddQuestion: refs.btnAddQuestion,
       onValidate: () => checkFormValidation(refs),
+      onDataChange: () => draftSaver?.scheduleSave(),
     });
     checkFormValidation(refs);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -117,8 +143,13 @@ export function initExportActions(refs, state) {
     }, 1500);
   });
 
-  // Regenerate Reset Control
+  // Regenerate Reset Control (Clears Saved Draft)
   refs.btnGenerateAgain.addEventListener("click", () => {
+    if (draftSaver) {
+      draftSaver.cancelPendingSave();
+    }
+    clearDraft(refs);
+
     refs.outputCard.classList.remove("visible");
     setTimeout(() => {
       refs.outputCard.style.display = "none";

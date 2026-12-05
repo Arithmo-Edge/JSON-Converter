@@ -182,6 +182,7 @@ export function checkFormValidation(refs) {
 
     return {
       qNum: idx + 1,
+      row,
       stmtEl,
       tagContainer,
       tagPending,
@@ -201,6 +202,7 @@ export function checkFormValidation(refs) {
   rowDetails.forEach((item) => {
     const {
       qNum,
+      row,
       stmtEl,
       tagContainer,
       tagPending,
@@ -341,6 +343,17 @@ export function checkFormValidation(refs) {
     if (isDup) {
       missingRequirements.push(`Question #${qNum} duplicate statement`);
     }
+
+    const isRowReady =
+      hasStmt && !isDup && hasTags && hasAns && hasValidHint;
+    row.dataset.valid = isRowReady ? "true" : "false";
+    if (typeof row.updateCollapsedSummary === "function") {
+      row.updateCollapsedSummary({
+        isReady: isRowReady,
+        stmtVal,
+        tagsCount: tagsArr.length,
+      });
+    }
   });
 
   // Keep Generate button text static and clean at all times
@@ -362,9 +375,15 @@ export function checkFormValidation(refs) {
   return true;
 }
 
-export function wireMetadataValidation(refs) {
+export function wireMetadataValidation(refs, onDataChange) {
+  const notifyDataChange = () => {
+    if (typeof onDataChange === "function") {
+      onDataChange();
+    }
+  };
+
   const attachMetaValidation = (el, errSpan, isHub = false) => {
-    const handleMetaChange = () => {
+    const handleMetaChange = (event) => {
       if (isHub) {
         syncRoundMode(refs);
         syncSegmentMode(refs);
@@ -380,6 +399,9 @@ export function wireMetadataValidation(refs) {
         if (errSpan) errSpan.style.display = "block";
       }
       checkFormValidation(refs);
+      if (event?.type !== "blur") {
+        notifyDataChange();
+      }
     };
 
     el.addEventListener("input", handleMetaChange);
@@ -387,7 +409,7 @@ export function wireMetadataValidation(refs) {
     el.addEventListener("blur", handleMetaChange);
   };
 
-  const handleRoundChange = () => {
+  const handleRoundChange = (event) => {
     refs.roundInfo.dataset.touched = "true";
     const result = validateRoundInfo(refs);
     if (result.valid) {
@@ -401,6 +423,9 @@ export function wireMetadataValidation(refs) {
       refs.errRoundInfo.style.display = "block";
     }
     checkFormValidation(refs);
+    if (event?.type !== "blur") {
+      notifyDataChange();
+    }
   };
 
   refs.roundInfo.addEventListener("input", handleRoundChange);

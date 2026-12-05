@@ -4,6 +4,8 @@ export const CIRCLE_CIRCUMFERENCE = 264; // 2 * pi * 42
 export const CUSTOM_HUB_VALUE = "Custom Seasonal Championships";
 export const DEFAULT_FILENAME = "Arithmo_Edge_Golden_Set.json";
 export const THEME_STORAGE_KEY = "df_theme";
+export const DRAFT_STORAGE_KEY = "arithmo_edge_draft_v1";
+export const DRAFT_DEBOUNCE_MS = 400;
 
 export const MAIN_HUBS = [
   "Number Theory",

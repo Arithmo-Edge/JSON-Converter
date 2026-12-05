@@ -50,6 +50,11 @@ export function renderAppLayout(mountElement) {
     className: "quota-badge quota-display-target",
     textContent: "ALL OK ✓",
   });
+  const desktopDraftBadge = el("div", {
+    id: "draftStatusBadge",
+    className: "draft-badge draft-display-target",
+    textContent: "NO DRAFT 💾",
+  });
   const desktopThemeBtn = el("button", {
     className: "mode-toggle-btn theme-toggle-target",
     textContent: "🌙",
@@ -58,7 +63,7 @@ export function renderAppLayout(mountElement) {
   const desktopNavControls = el(
     "div",
     { id: "desktopNavControls", className: "header-status" },
-    [desktopQuotaBadge, desktopThemeBtn],
+    [desktopQuotaBadge, desktopDraftBadge, desktopThemeBtn],
   );
 
   const hamburgerBtn = el("button", {
@@ -83,6 +88,10 @@ export function renderAppLayout(mountElement) {
     textContent: "🌙",
     attributes: { type: "button", title: "Toggle Theme" },
   });
+  const mobileDraftBadge = el("div", {
+    className: "draft-badge draft-display-target",
+    textContent: "NO DRAFT 💾",
+  });
 
   const mobileDrawer = el(
     "div",
@@ -97,6 +106,13 @@ export function renderAppLayout(mountElement) {
           className: "quota-badge quota-display-target",
           textContent: "UNLIMITED READY ✓",
         }),
+      ]),
+      el("div", { className: "mobile-drawer-row" }, [
+        el("span", {
+          className: "mobile-drawer-label",
+          textContent: "DRAFT STATUS",
+        }),
+        mobileDraftBadge,
       ]),
       el("div", { className: "mobile-drawer-row" }, [
         el("span", {
@@ -281,6 +297,24 @@ export function renderAppLayout(mountElement) {
     className: "hint",
     textContent: `(1/${MAX_QUESTIONS} Questions Added)`,
   });
+  const btnCollapseValid = el("button", {
+    id: "btnCollapseValid",
+    className: "btn-mini-control",
+    textContent: "Collapse All Valid ▲",
+    attributes: {
+      type: "button",
+      title: "Collapse all completed question cards",
+    },
+  });
+  const btnExpandAll = el("button", {
+    id: "btnExpandAll",
+    className: "btn-mini-control",
+    textContent: "Expand All ▼",
+    attributes: {
+      type: "button",
+      title: "Expand all question cards",
+    },
+  });
   const questionInputWrapper = el("div", {
     id: "questionInputWrapper",
     className: "css-input-wrapper",
@@ -297,7 +331,16 @@ export function renderAppLayout(mountElement) {
       textContent: `Part 2: Golden Problem Matrix (${MAX_QUESTIONS} Questions Required)`,
     }),
     el("div", { className: "input-group" }, [
-      el("label", {}, ["Problem Sequence ", questionCounterHint]),
+      el("div", { className: "problem-sequence-header" }, [
+        el("label", { className: "problem-sequence-title" }, [
+          "Problem Sequence ",
+          questionCounterHint,
+        ]),
+        el("div", { className: "sequence-batch-controls" }, [
+          btnCollapseValid,
+          btnExpandAll,
+        ]),
+      ]),
       questionInputWrapper,
       btnAddQuestion,
     ]),
@@ -472,6 +515,7 @@ export function renderAppLayout(mountElement) {
     mainHeader,
     hamburgerBtn,
     mobileDrawer,
+    draftBadges: [desktopDraftBadge, mobileDraftBadge],
     themeToggleTargets: [desktopThemeBtn, mobileThemeBtn],
     formSection,
     form: metaForm,
@@ -491,6 +535,8 @@ export function renderAppLayout(mountElement) {
     errSetId,
     questionInputWrapper,
     questionCounterHint,
+    btnCollapseValid,
+    btnExpandAll,
     btnAddQuestion,
     validationStatusBox,
     btnGenerate,

@@ -1,9 +1,132 @@
 import { MAX_QUESTIONS, MIN_HINT_CHARS } from "../config/constants.js";
+import {
+  cleanStatementText,
+  convertPlainToLatex,
+} from "../core/latexConverter.js";
 
-export function createQuestionRow({ allowRemove = true, onValidate }) {
-  const notifyValidation = () => {
+function renderMathSegment(text, targetEl, displayMode = false) {
+  const span = document.createElement("span");
+  if (typeof window.katex !== "undefined") {
+    window.katex.render(text, span, {
+      throwOnError: false,
+      displayMode,
+    });
+  } else {
+    span.textContent = text;
+  }
+  targetEl.appendChild(span);
+}
+
+function renderLatexPreviewContent(rawStatement, contentEl) {
+  contentEl.innerHTML = "";
+  const cleaned = cleanStatementText(rawStatement);
+
+  if (!cleaned) {
+    const placeholder = document.createElement("span");
+    placeholder.className = "latex-preview-placeholder";
+    placeholder.textContent = "Live LaTeX Math Preview will appear here...";
+    contentEl.appendChild(placeholder);
+    return;
+  }
+
+  const latex = convertPlainToLatex(cleaned);
+
+  if (typeof window.katex === "undefined") {
+    contentEl.textContent = latex;
+    window.addEventListener(
+      "load",
+      () => renderLatexPreviewContent(rawStatement, contentEl),
+      { once: true },
+    );
+    return;
+  }
+
+  // If the user explicitly entered $...$ / $$...$$ delimiters, render those math blocks inline
+  if (cleaned.includes("$")) {
+    const parts = latex.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
+        renderMathSegment(part.slice(2, -2).trim(), contentEl, true);
+      } else if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
+        renderMathSegment(part.slice(1, -1).trim(), contentEl, false);
+      } else {
+        contentEl.appendChild(document.createTextNode(part));
+      }
+    });
+    return;
+  }
+
+  // Strip the outer $...$ wrapper added by convertPlainToLatex()
+  const inner =
+    latex.startsWith("$") && latex.endsWith("$") && latex.length > 2
+      ? latex.slice(1, -1).trim()
+      : latex;
+
+  // Tokenize mixed prose + math expressions so English words remain spaced while math renders via KaTeX
+  const tokens = inner.split(/(\s+)/);
+  const isProseWord = (token) =>
+    /^[a-zA-Z]{2,}[.,;:!?]?$/.test(token) && !token.startsWith("\\");
+
+  const hasProseAndSpaces =
+    /\s/.test(inner) && tokens.some((tok) => isProseWord(tok));
+
+  if (!hasProseAndSpaces) {
+    renderMathSegment(inner, contentEl, false);
+    return;
+  }
+
+  let mathBuffer = "";
+  const flushMath = () => {
+    const trimmed = mathBuffer.trim();
+    if (trimmed) {
+      if (/^[.,;:!?]+$/.test(trimmed)) {
+        contentEl.appendChild(document.createTextNode(trimmed));
+      } else {
+        renderMathSegment(trimmed, contentEl, false);
+      }
+    }
+    mathBuffer = "";
+  };
+
+  tokens.forEach((tok) => {
+    if (!tok) return;
+    if (/^\s+$/.test(tok)) {
+      if (mathBuffer) {
+        mathBuffer += tok;
+      } else {
+        contentEl.appendChild(document.createTextNode(tok));
+      }
+      return;
+    }
+
+    if (isProseWord(tok)) {
+      const trailingSpace = mathBuffer.match(/\s+$/)?.[0] || "";
+      mathBuffer = mathBuffer.replace(/\s+$/, "");
+      flushMath();
+      if (trailingSpace) {
+        contentEl.appendChild(document.createTextNode(trailingSpace));
+      }
+      contentEl.appendChild(document.createTextNode(tok));
+    } else {
+      mathBuffer += tok;
+    }
+  });
+
+  flushMath();
+}
+
+export function createQuestionRow({
+  allowRemove = true,
+  onValidate,
+  onDataChange,
+}) {
+  const notifyChange = () => {
     if (typeof onValidate === "function") {
       onValidate();
+    }
+    if (typeof onDataChange === "function") {
+      onDataChange();
     }
   };
 
@@ -16,11 +139,12 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
   row.style.borderRadius = "8px";
   row.style.background = "rgba(168, 85, 247, 0.03)";
 
+  // Header Bar (Index + Collapsed Summary + Collapse Toggle + Remove Button)
   const headerBar = document.createElement("div");
-  headerBar.style.display = "flex";
-  headerBar.style.justifyContent = "space-between";
-  headerBar.style.alignItems = "center";
-  headerBar.style.marginBottom = "8px";
+  headerBar.className = "question-card-header";
+
+  const headerMain = document.createElement("div");
+  headerMain.className = "question-header-main";
 
   const indexLabel = document.createElement("label");
   indexLabel.className = "question-index-label";
@@ -28,7 +152,37 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
   indexLabel.style.color = "var(--primary-neon)";
   indexLabel.textContent = "Question #1";
 
-  headerBar.appendChild(indexLabel);
+  const collapsedSummary = document.createElement("span");
+  collapsedSummary.className = "question-collapsed-summary";
+  collapsedSummary.textContent =
+    '— "No statement yet" [0 Tags] • ⚠️ Incomplete';
+
+  headerMain.appendChild(indexLabel);
+  headerMain.appendChild(collapsedSummary);
+
+  const headerActions = document.createElement("div");
+  headerActions.className = "question-header-actions";
+
+  const collapseBtn = document.createElement("button");
+  collapseBtn.type = "button";
+  collapseBtn.className = "btn-collapse-question";
+  collapseBtn.title = "Collapse Question";
+  collapseBtn.setAttribute("aria-label", "Toggle collapse question");
+  collapseBtn.setAttribute("aria-expanded", "true");
+  collapseBtn.textContent = "▲";
+
+  const setCollapsed = (collapsed) => {
+    row.classList.toggle("collapsed", collapsed);
+    collapseBtn.textContent = collapsed ? "▼" : "▲";
+    collapseBtn.title = collapsed ? "Expand Question" : "Collapse Question";
+    collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  };
+
+  collapseBtn.addEventListener("click", () => {
+    setCollapsed(!row.classList.contains("collapsed"));
+  });
+
+  headerActions.appendChild(collapseBtn);
 
   if (allowRemove) {
     const removeBtn = document.createElement("button");
@@ -52,11 +206,18 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
           btnAddQuestion: addBtn,
         });
       }
-      notifyValidation();
+      notifyChange();
     });
 
-    headerBar.appendChild(removeBtn);
+    headerActions.appendChild(removeBtn);
   }
+
+  headerBar.appendChild(headerMain);
+  headerBar.appendChild(headerActions);
+
+  // Collapsible Body Container
+  const cardBody = document.createElement("div");
+  cardBody.className = "question-card-body";
 
   // 1. Question Statement
   const stmtInput = document.createElement("textarea");
@@ -65,6 +226,25 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
     "1. Question Statement (e.g., Find the number of divisors of 2^12 * 3^5)";
   stmtInput.style.minHeight = "65px";
   stmtInput.style.marginBottom = "8px";
+
+  // 1b. Live KaTeX Math Preview Box
+  const latexPreviewBox = document.createElement("div");
+  latexPreviewBox.className = "latex-live-preview";
+
+  const latexPreviewTag = document.createElement("span");
+  latexPreviewTag.className = "latex-preview-tag";
+  latexPreviewTag.textContent = "Live LaTeX Preview";
+
+  const latexPreviewContent = document.createElement("div");
+  latexPreviewContent.className = "latex-preview-content";
+
+  latexPreviewBox.appendChild(latexPreviewTag);
+  latexPreviewBox.appendChild(latexPreviewContent);
+
+  const updatePreview = () => {
+    renderLatexPreviewContent(stmtInput.value, latexPreviewContent);
+  };
+  updatePreview();
 
   // 2. GitHub-Style Interactive Tag Chips Container
   const tags = [];
@@ -100,7 +280,7 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
         tagContainer.dataset.touched = "true";
         renderTags();
         tagInput.focus();
-        notifyValidation();
+        notifyChange();
       });
 
       chip.appendChild(chipLabel);
@@ -152,7 +332,7 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
         tagInput.value = "";
       }
       tagContainer.dataset.touched = "true";
-      notifyValidation();
+      notifyChange();
     } else if (
       e.key === "Backspace" &&
       tagInput.value === "" &&
@@ -161,7 +341,7 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
       tags.pop();
       tagContainer.dataset.touched = "true";
       renderTags();
-      notifyValidation();
+      notifyChange();
     }
   });
 
@@ -174,16 +354,15 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
       tagInput.value = "";
       tagContainer.dataset.touched = "true";
     }
-    notifyValidation();
+    notifyChange();
   });
 
   tagInput.addEventListener("blur", () => {
     tagContainer.dataset.touched = "true";
-    notifyValidation();
+    notifyChange();
   });
 
   tagContainer.appendChild(tagInput);
-  row.getTags = () => [...tags];
 
   // 3. Single-Value Answer
   const ansInput = document.createElement("input");
@@ -222,23 +401,67 @@ export function createQuestionRow({ allowRemove = true, onValidate }) {
   errSpan.textContent =
     "Statement, Problem Tags, Answer, and Solve Hint (min 60 chars) are required.";
 
-  [stmtInput, ansInput, solveHintInput].forEach((el) => {
+  stmtInput.addEventListener("input", () => {
+    stmtInput.dataset.touched = "true";
+    updatePreview();
+    notifyChange();
+  });
+  stmtInput.addEventListener("blur", () => {
+    stmtInput.dataset.touched = "true";
+    notifyChange();
+  });
+
+  [ansInput, solveHintInput].forEach((el) => {
     el.addEventListener("input", () => {
       el.dataset.touched = "true";
-      notifyValidation();
+      notifyChange();
     });
     el.addEventListener("blur", () => {
       el.dataset.touched = "true";
-      notifyValidation();
+      notifyChange();
     });
   });
 
+  // Expose row helper methods
+  row.getTags = () => [...tags];
+  row.setTags = (newTags = []) => {
+    tags.length = 0;
+    if (Array.isArray(newTags)) {
+      newTags.forEach((t) => {
+        const clean = String(t).trim();
+        if (
+          clean &&
+          !tags.some((existing) => existing.toLowerCase() === clean.toLowerCase())
+        ) {
+          tags.push(clean);
+        }
+      });
+    }
+    renderTags();
+  };
+  row.setCollapsed = setCollapsed;
+  row.isCollapsed = () => row.classList.contains("collapsed");
+  row.updatePreview = updatePreview;
+  row.updateCollapsedSummary = ({ isReady, stmtVal, tagsCount }) => {
+    const snippet = stmtVal
+      ? stmtVal.length > 34
+        ? `${stmtVal.slice(0, 34)}...`
+        : stmtVal
+      : "No statement yet";
+    const tagLabel = tagsCount === 1 ? "Tag" : "Tags";
+    const statusText = isReady ? "✅ Ready" : "⚠️ Incomplete";
+    collapsedSummary.textContent = `— "${snippet}" [${tagsCount} ${tagLabel}] • ${statusText}`;
+  };
+
+  cardBody.appendChild(stmtInput);
+  cardBody.appendChild(latexPreviewBox);
+  cardBody.appendChild(tagContainer);
+  cardBody.appendChild(ansInput);
+  cardBody.appendChild(solveHintWrapper);
+  cardBody.appendChild(errSpan);
+
   row.appendChild(headerBar);
-  row.appendChild(stmtInput);
-  row.appendChild(tagContainer);
-  row.appendChild(ansInput);
-  row.appendChild(solveHintWrapper);
-  row.appendChild(errSpan);
+  row.appendChild(cardBody);
 
   return row;
 }
@@ -278,9 +501,14 @@ export function initializeQuestions({
   questionCounterHint,
   btnAddQuestion,
   onValidate,
+  onDataChange,
 }) {
   questionInputWrapper.innerHTML = "";
-  const firstRow = createQuestionRow({ allowRemove: true, onValidate });
+  const firstRow = createQuestionRow({
+    allowRemove: true,
+    onValidate,
+    onDataChange,
+  });
   questionInputWrapper.appendChild(firstRow);
   reindexQuestions({
     questionInputWrapper,
@@ -294,13 +522,18 @@ export function wireAddQuestionButton({
   questionInputWrapper,
   questionCounterHint,
   onValidate,
+  onDataChange,
 }) {
   btnAddQuestion.addEventListener("click", () => {
     const currentCount =
       questionInputWrapper.querySelectorAll(".question-row").length;
     if (currentCount >= MAX_QUESTIONS) return;
 
-    const newRow = createQuestionRow({ allowRemove: true, onValidate });
+    const newRow = createQuestionRow({
+      allowRemove: true,
+      onValidate,
+      onDataChange,
+    });
     questionInputWrapper.appendChild(newRow);
     reindexQuestions({
       questionInputWrapper,
@@ -310,6 +543,9 @@ export function wireAddQuestionButton({
     newRow.querySelector(".q-statement-input").focus();
     if (typeof onValidate === "function") {
       onValidate();
+    }
+    if (typeof onDataChange === "function") {
+      onDataChange();
     }
   });
 }

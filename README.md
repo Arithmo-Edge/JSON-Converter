@@ -129,6 +129,7 @@ JSON-Converter/
 │   │   ├── questionCard.js         # Builds Question Cards, GitHub-style Tag Chip inputs, Solve Hint live counters & auto-reindexing
 │   │   └── themeAndNav.js          # Handles Light/Dark theme persistence & Mobile Hamburger drawer interactions
 │   ├── core/
+│   │   ├── draftManager.js         # Debounced localStorage auto-save, draft restoration & header badge pulse
 │   │   ├── validator.js            # Real-time form validation engine (metadata, conditional custom segment, tag chips, 60-char solve hints, duplicate detection & red status box)
 │   │   └── latexConverter.js       # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
 │   └── engine/
