@@ -4,18 +4,6 @@
     flex-direction: column;
     align-items: center;
   }
-
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 14px;
-  }
-
-  .footer-brand,
-  .footer-meta {
-    text-align: center;
-    align-items: center;
-  }
 }
 
 @media (max-width: 768px) {
@@ -48,11 +36,6 @@
 
   footer {
     padding: 24px 16px 86px 16px;
-  }
-
-  .footer-center-badge {
-    white-space: normal;
-    text-align: center;
   }
 
   .sticky-progress-pill {

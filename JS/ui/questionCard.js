@@ -1,4 +1,8 @@
-import { MAX_QUESTIONS, MIN_HINT_CHARS } from "../config/constants.js";
+import {
+  MAX_QUESTIONS,
+  MIN_HINT_CHARS,
+  MIN_TAGS_PER_QUESTION,
+} from "../config/constants.js";
 import {
   cleanStatementText,
   convertPlainToLatex,
@@ -253,7 +257,7 @@ export function createQuestionRow({
   // 2. GitHub-Style Interactive Tag Chips Container
   const tagsMicroLabel = document.createElement("span");
   tagsMicroLabel.className = "q-field-micro-label";
-  tagsMicroLabel.textContent = "02: PROBLEM TAGS (PRESS SPACE TO ADD)";
+  tagsMicroLabel.textContent = `02: PROBLEM TAGS (MIN ${MIN_TAGS_PER_QUESTION} TAGS — PRESS SPACE)`;
 
   const tags = [];
   const tagContainer = document.createElement("div");
@@ -262,8 +266,7 @@ export function createQuestionRow({
   const tagInput = document.createElement("input");
   tagInput.type = "text";
   tagInput.className = "tag-chip-input";
-  tagInput.placeholder =
-    "2. Problem Tags (Type a tag word and press Space to add pill...)";
+  tagInput.placeholder = `2. Problem Tags (Type a tag word and press Space — min ${MIN_TAGS_PER_QUESTION} pills required...)`;
 
   const renderTags = () => {
     tagContainer.querySelectorAll(".tag-chip").forEach((el) => el.remove());
@@ -296,10 +299,14 @@ export function createQuestionRow({
       tagContainer.insertBefore(chip, tagInput);
     });
 
-    tagInput.placeholder =
-      tags.length > 0
-        ? "Add another tag (Space)..."
-        : "2. Problem Tags (Type a tag word and press Space to add pill...)";
+    if (tags.length === 0) {
+      tagInput.placeholder = `2. Problem Tags (Type a tag word and press Space — min ${MIN_TAGS_PER_QUESTION} pills required...)`;
+    } else if (tags.length < MIN_TAGS_PER_QUESTION) {
+      const remaining = MIN_TAGS_PER_QUESTION - tags.length;
+      tagInput.placeholder = `Add ${remaining} more tag${remaining === 1 ? "" : "s"} (Space)...`;
+    } else {
+      tagInput.placeholder = "Add another tag (Space)...";
+    }
   };
 
   const addTagsFromRaw = (raw) => {
@@ -382,7 +389,7 @@ export function createQuestionRow({
   ansInput.className = "q-answer-input";
   ansInput.placeholder = "3. Single-Value Answer (e.g., 78)";
 
-  // 4. Mandatory Solve Hint (Minimum 60 Characters)
+  // 4. Mandatory Solve Hint (Minimum 30 Characters)
   const solveHintWrapper = document.createElement("div");
   solveHintWrapper.className = "q-solve-hint-wrapper";
 
@@ -402,16 +409,14 @@ export function createQuestionRow({
 
   const solveHintInput = document.createElement("textarea");
   solveHintInput.className = "q-solve-hint-input";
-  solveHintInput.placeholder =
-    "4. Solve Hint (Explain the key insight or approach to solve this problem — minimum 60 characters)";
+  solveHintInput.placeholder = `4. Solve Hint (Explain the key insight or approach to solve this problem — minimum ${MIN_HINT_CHARS} characters)`;
 
   solveHintWrapper.appendChild(solveHintHeader);
   solveHintWrapper.appendChild(solveHintInput);
 
   const errSpan = document.createElement("span");
   errSpan.className = "error-msg q-error";
-  errSpan.textContent =
-    "Statement, Problem Tags, Answer, and Solve Hint (min 60 chars) are required.";
+  errSpan.textContent = `Statement, Problem Tags (min ${MIN_TAGS_PER_QUESTION}), Answer, and Solve Hint (min ${MIN_HINT_CHARS} chars) are required.`;
 
   stmtInput.addEventListener("input", () => {
     stmtInput.dataset.touched = "true";

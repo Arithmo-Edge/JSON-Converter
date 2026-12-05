@@ -1,5 +1,6 @@
 export const MAX_QUESTIONS = 10;
-export const MIN_HINT_CHARS = 60;
+export const MIN_HINT_CHARS = 30;
+export const MIN_TAGS_PER_QUESTION = 3;
 export const CIRCLE_CIRCUMFERENCE = 264; // 2 * pi * 42
 export const CUSTOM_HUB_VALUE = "Custom Seasonal Championships";
 export const DEFAULT_FILENAME = "Arithmo_Edge_Golden_Set.json";

@@ -492,27 +492,24 @@ export function renderAppLayout(mountElement) {
     ],
   );
 
-  // 5. FOOTER (Cyber-Tech Studio Footer)
+  // 5. FOOTER (Clean 4-Line Centered Studio Footer)
   const footer = el("footer", {}, [
     el("div", { className: "footer-inner" }, [
-      el("div", { className: "footer-brand" }, [
-        el("span", {
-          className: "footer-brand-title",
-          textContent: "⚡ ARITHMO-EDGE // GOLDEN VAULT STUDIO",
-        }),
-        el("span", {
-          className: "footer-brand-sub",
-          textContent: "Powered by Olympiad Edge",
-        }),
-      ]),
       el("div", {
-        className: "footer-center-badge",
-        textContent: "SCHEMA v1.2 • CLIENT-SIDE DETERMINISTIC ENGINE",
+        className: "footer-line footer-title",
+        textContent: "⚡ ARITHMO-EDGE: GOLDEN VAULT STUDIO",
       }),
       el("div", {
-        className: "footer-meta",
-        textContent:
-          "Authorized by Rayaan Tasnim • © 2026 Arithmo-Edge. All Rights Reserved.",
+        className: "footer-line footer-powered",
+        textContent: "Powered by Olympiad Edge",
+      }),
+      el("div", {
+        className: "footer-line footer-author",
+        textContent: "Authorized by Rayaan Tasnim",
+      }),
+      el("div", {
+        className: "footer-line footer-copyright",
+        textContent: "© 2026 Arithmo-Edge. All Rights Reserved.",
       }),
     ]),
   ]);

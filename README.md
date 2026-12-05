@@ -23,9 +23,9 @@ Manually writing and formatting 10-problem JSON datasets by hand is error-prone�
 - **10-Question Matrix Builder & Live Validation:**
   Enforces strictly 10 unique problems (`q_index` 1–10) per set with a real-time `#validationStatusBox` notice bar listing exact missing requirements and automatic duplicate-statement detection across all questions.
 - **GitHub-Style Interactive Tag Chips:**
-  Type any topic tag word and press **`Space`** to turn it into a rounded tag pill (`border-radius: 9999px`). Blank spaces and duplicate tags within the same question are ignored automatically; click **`×`** on any pill or press **`Backspace`** on an empty input to remove tags. At least 1 tag pill is required per question.
+  Type any topic tag word and press **`Space`** to turn it into a rounded tag pill (`border-radius: 9999px`). Blank spaces and duplicate tags within the same question are ignored automatically; click **`×`** on any pill or press **`Backspace`** on an empty input to remove tags. At least **3 tag pills** are required per question (with no upper limit), with a proportional liquid cylinder fill indicator (`0%` → `33%` → `66%` → `100%`).
 - **Mandatory `Solve Hint` Enforcement:**
-  Every question requires a `Solve Hint` explaining the key insight or solution path with a strict **minimum of 60 characters** (trimmed) and no upper limit, complete with a live character counter (`0 / 60 min chars`) that turns green once `>= 60` characters are reached.
+  Every question requires a `Solve Hint` explaining the key insight or solution path with a strict **minimum of 30 characters** (trimmed) and no upper limit, complete with a live character counter (`0 / 30 min chars`) that turns green once `>= 30` characters are reached.
 - **Automated Plain-Math to LaTeX Conversion:**
   Automatically converts plain-text mathematical expressions into KaTeX-ready `statement_latex` strings—handling fractions (`(a)/(b)` → `\frac{a}{b}`), square roots (`sqrt(x)` → `\sqrt{x}`), multi-character and parenthesized exponents (`2^12` → `2^{12}`, `x^(n+1)` → `x^{n+1}`), and relational operators (`<=`, `>=`, `!=` → `\le`, `\ge`, `\ne`) wrapped in `$...$`.
 - **Live KaTeX Math Preview & Auto-Save Drafts:**
@@ -58,7 +58,8 @@ Every compiled payload conforms to **Schema v1.2**:
       "statement_latex": "$Find the sum of all prime factors of 2^{12} - 1.$",
       "tags": [
         "PrimeFactors",
-        "ModularArithmetic"
+        "ModularArithmetic",
+        "CyclotomicIdentities"
       ],
       "answer": "44",
       "solve_hint": "Factor 2^12 - 1 repeatedly using difference of squares and cyclotomic identities to isolate every distinct prime divisor."
@@ -84,9 +85,9 @@ Every compiled payload conforms to **Schema v1.2**:
 | `problems[].q_index` | Problem | Sequential 1-based problem index (`1` through `10`). |
 | `problems[].statement_plain` | Problem | Normalized single-line plain-text problem statement. |
 | `problems[].statement_latex` | Problem | Auto-converted LaTeX-ready problem statement. |
-| `problems[].tags` | Problem | Non-empty array of tag pill strings attached to the problem. |
+| `problems[].tags` | Problem | Array of tag pill strings attached to the problem (minimum 3 tags required, no upper limit). |
 | `problems[].answer` | Problem | Exact deterministic single-value answer string. |
-| `problems[].solve_hint` | Problem | Mandatory solution approach hint (minimum 60 characters). |
+| `problems[].solve_hint` | Problem | Mandatory solution approach hint (minimum 30 characters). |
 
 ---
 
@@ -101,9 +102,9 @@ Every compiled payload conforms to **Schema v1.2**:
    - Click **`+ Add Question`** until all 10 question cards (`Question #1` – `Question #10`) are present.
    - For each question, fill out:
      1. **Question Statement** (with live KaTeX math preview; must be unique across all 10 problems).
-     2. **Problem Tags** (type a tag word and press **`Space`** to create a tag pill; at least 1 pill required).
+     2. **Problem Tags** (type a tag word and press **`Space`** to create a tag pill; at least 3 pills required, no upper limit).
      3. **Single-Value Answer** (exact canonical answer).
-     4. **Solve Hint** (at least 60 characters; watch the live counter turn green).
+     4. **Solve Hint** (at least 30 characters; watch the live counter turn green).
 3. **Verify Validation Status:**
    - Monitor the floating sticky progress pill or the validation bar above the action buttons. Once all metadata and all 10 questions pass validation, the red status box disappears and **`GENERATE GOLDEN JSON ⚡`** turns green.
 4. **Compile & Export:**
@@ -146,7 +147,7 @@ JSON-Converter/
 └── JS/
     ├── main.js                         # Application entry point & bootstrapper
     ├── config/
-    │   └── constants.js                # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, hubs, segments, status pools)
+    │   └── constants.js                # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, MIN_TAGS_PER_QUESTION, hubs, segments, status pools)
     ├── ui/
     │   ├── layoutRenderer.js           # Dynamically builds Header, Mobile Drawer, Form Fieldsets, Output Card, Loader & Footer
     │   ├── questionCard.js             # Builds Question Cards, Tag Chip inputs, KaTeX Live Preview & Solve Hint counters

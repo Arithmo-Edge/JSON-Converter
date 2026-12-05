@@ -2,6 +2,7 @@ import {
   CUSTOM_HUB_VALUE,
   MAX_QUESTIONS,
   MIN_HINT_CHARS,
+  MIN_TAGS_PER_QUESTION,
 } from "../config/constants.js";
 import { cleanStatementText } from "./latexConverter.js";
 
@@ -248,14 +249,15 @@ export function checkFormValidation(refs) {
     if (isDup) duplicateFound = true;
 
     const hasStmt = stmtVal !== "";
-    const hasTags = tagsArr.length > 0;
+    const tagCount = tagsArr.length;
+    const hasValidTags = tagCount >= MIN_TAGS_PER_QUESTION;
     const hasAns = ansVal !== "";
     const hintLen = hintVal.length;
     const hasValidHint = hintLen >= MIN_HINT_CHARS;
 
     const anyTouched =
       hasStmt ||
-      hasTags ||
+      tagCount > 0 ||
       tagPending !== "" ||
       hasAns ||
       hintLen > 0 ||
@@ -279,15 +281,19 @@ export function checkFormValidation(refs) {
       setCylinderFill(stmtEl, 100);
     }
 
-    // Tag chip container border state & liquid fill
-    if (hasTags) {
+    // Tag chip container border state & proportional liquid fill (0%=0, 33%=1, 66%=2, 100%=3+)
+    const tagFillPercent = hasValidTags
+      ? 100
+      : Math.floor((tagCount / MIN_TAGS_PER_QUESTION) * 100);
+
+    if (hasValidTags) {
       tagContainer.classList.remove("invalid");
       tagContainer.classList.add("valid");
-      setCylinderFill(tagContainer, 100);
-    } else if (anyTouched || tagPending !== "") {
+      setCylinderFill(tagContainer, 100, "full");
+    } else if (anyTouched || tagCount > 0 || tagPending !== "") {
       tagContainer.classList.remove("valid");
       tagContainer.classList.add("invalid");
-      setCylinderFill(tagContainer, tagPending !== "" ? 55 : 0);
+      setCylinderFill(tagContainer, tagFillPercent);
     } else {
       tagContainer.classList.remove("valid", "invalid");
       setCylinderFill(tagContainer, 0);
@@ -344,16 +350,16 @@ export function checkFormValidation(refs) {
         "Duplicate question statement detected. Each question must be unique.",
       );
     }
-    if (anyTouched && (!hasStmt || !hasTags || !hasAns)) {
+    if (anyTouched && (!hasStmt || !hasAns)) {
       const missingFields = [];
       if (!hasStmt) missingFields.push("Statement");
-      if (!hasTags) {
-        missingFields.push(
-          "Problem Tags (press Space to add at least 1 pill)",
-        );
-      }
       if (!hasAns) missingFields.push("Single-Value Answer");
       cardErrors.push(`Required: ${missingFields.join(", ")}.`);
+    }
+    if ((anyTouched || tagCount > 0 || tagPending !== "") && !hasValidTags) {
+      cardErrors.push(
+        `At least ${MIN_TAGS_PER_QUESTION} tags required (${tagCount}/${MIN_TAGS_PER_QUESTION}).`,
+      );
     }
     if ((anyTouched || hintLen > 0) && !hasValidHint) {
       cardErrors.push(
@@ -371,12 +377,16 @@ export function checkFormValidation(refs) {
     // Exact per-question missing items for the Red Validation Status Box
     const qMissingParts = [];
     if (!hasStmt) qMissingParts.push("Statement");
-    if (!hasTags) qMissingParts.push("Tags");
     if (!hasAns) qMissingParts.push("Answer");
 
     if (qMissingParts.length > 0) {
       missingRequirements.push(
         `Question #${qNum} ${qMissingParts.join(", ")} missing`,
+      );
+    }
+    if (!hasValidTags) {
+      missingRequirements.push(
+        `Question #${qNum} At least ${MIN_TAGS_PER_QUESTION} tags required (${tagCount}/${MIN_TAGS_PER_QUESTION})`,
       );
     }
     if (!hasValidHint) {
@@ -391,7 +401,7 @@ export function checkFormValidation(refs) {
     }
 
     const isRowReady =
-      hasStmt && !isDup && hasTags && hasAns && hasValidHint;
+      hasStmt && !isDup && hasValidTags && hasAns && hasValidHint;
     if (isRowReady) readyCount++;
     row.dataset.valid = isRowReady ? "true" : "false";
     if (typeof row.updateCollapsedSummary === "function") {
