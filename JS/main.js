@@ -1,6 +1,7 @@
 import { DEFAULT_FILENAME } from "./config/constants.js";
 import {
   checkFormValidation,
+  syncRoundMode,
   syncSegmentMode,
   wireMetadataValidation,
 } from "./core/validator.js";
@@ -29,6 +30,7 @@ function bootstrapApp() {
     themeToggleTargets: refs.themeToggleTargets,
   });
 
+  syncRoundMode(refs);
   syncSegmentMode(refs);
   wireMetadataValidation(refs);
 

@@ -1,4 +1,8 @@
-import { checkFormValidation, syncSegmentMode } from "../core/validator.js";
+import {
+  checkFormValidation,
+  syncRoundMode,
+  syncSegmentMode,
+} from "../core/validator.js";
 import { initializeQuestions } from "../ui/questionCard.js";
 
 export function initExportActions(refs, state) {
@@ -6,6 +10,7 @@ export function initExportActions(refs, state) {
   refs.btnRefreshAll.addEventListener("click", () => {
     const hasMetaValue =
       refs.hub.value.trim() !== "" ||
+      refs.roundInfo.value.trim() !== "" ||
       refs.setId.value.trim() !== "" ||
       refs.segmentSelect.value.trim() !== "" ||
       refs.segmentCustom.value.trim() !== "";
@@ -31,6 +36,9 @@ export function initExportActions(refs, state) {
 
     refs.hub.value = "";
     refs.hub.classList.remove("valid", "invalid");
+    refs.roundInfo.value = "";
+    refs.roundInfo.classList.remove("valid", "invalid");
+    delete refs.roundInfo.dataset.touched;
     refs.setId.value = "";
     refs.setId.classList.remove("valid", "invalid");
 
@@ -38,6 +46,7 @@ export function initExportActions(refs, state) {
     refs.segmentSelect.classList.remove("valid", "invalid");
     refs.segmentCustom.value = "";
     refs.segmentCustom.classList.remove("valid", "invalid");
+    syncRoundMode(refs);
     syncSegmentMode(refs);
 
     document

@@ -153,6 +153,31 @@ export function renderAppLayout(mountElement) {
     textContent: "Please select a Main Hub.",
   });
 
+  const roundLabelText = el("span", { textContent: "Round Number " });
+  const roundHint = el("span", {
+    id: "roundHint",
+    className: "hint",
+    textContent: "(Digits Only e.g. 1, 05, 12)",
+  });
+  const roundLabel = el(
+    "label",
+    { id: "roundLabel", attributes: { for: "round_info" } },
+    [el("span", {}, [roundLabelText]), roundHint],
+  );
+  const roundInfoInput = el("input", {
+    id: "round_info",
+    attributes: {
+      type: "text",
+      required: "",
+      placeholder: "Round Number (e.g., 1, 05, 12)",
+    },
+  });
+  const errRoundInfo = el("span", {
+    id: "err-round_info",
+    className: "error-msg",
+    textContent: "Round Number is required (digits only).",
+  });
+
   const segmentHint = el("span", {
     id: "segmentHint",
     className: "hint",
@@ -226,6 +251,11 @@ export function renderAppLayout(mountElement) {
       ]),
       hubSelect,
       errHub,
+    ]),
+    el("div", { id: "roundGroup", className: "input-group" }, [
+      roundLabel,
+      roundInfoInput,
+      errRoundInfo,
     ]),
     el("div", { id: "segmentGroup", className: "input-group" }, [
       segmentLabel,
@@ -447,6 +477,11 @@ export function renderAppLayout(mountElement) {
     form: metaForm,
     hub: hubSelect,
     errHub,
+    roundInfo: roundInfoInput,
+    roundLabel,
+    roundLabelText,
+    roundHint,
+    errRoundInfo,
     segmentSelect,
     segmentCustom,
     segmentLabel,

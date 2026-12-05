@@ -45,6 +45,7 @@ Every compiled payload conforms to **Schema v1.2**:
   "segment": "Segment_1_Apprentice",
   "set_id": "001",
   "hub": "Number Theory",
+  "round": "1",
   "tags_visibility": "unrated_practice_only",
   "hidden_during_live_contest": true,
   "problem_count": 10,
@@ -74,6 +75,7 @@ Every compiled payload conforms to **Schema v1.2**:
 | `segment` | Top-level | Selected segment option (`Segment_1_Apprentice` – `Segment_4_Apex`) or trimmed custom championship tier. |
 | `set_id` | Top-level | Numeric or alphanumeric problem set identifier (e.g., `001`, `S1-001`). |
 | `hub` | Top-level | Selected Main Hub arena or special championship hub. |
+| `round` | Top-level | Numeric round number (for standard hubs) or full contest & round name (for Custom Seasonal Championships). |
 | `tags_visibility` | Top-level | Fixed `"unrated_practice_only"` policy flag. |
 | `hidden_during_live_contest` | Top-level | Boolean `true` ensuring tags stay hidden during live rated contests. |
 | `problem_count` | Top-level | Fixed integer `10`. |
@@ -90,6 +92,7 @@ Every compiled payload conforms to **Schema v1.2**:
 
 1. **Configure Part 1 — Golden Question Bank Metadata:**
    - Select a **Main Hub** from the dropdown (including *Sunday Grand Contest* or *Custom Seasonal Championships*).
+   - Enter a **Round Number** (digits only for standard hubs) or **Contest & Round Name** (alphabetical text required when *Custom Seasonal Championships* is selected).
    - Select an **Expert Segment** tier—or, if *Custom Seasonal Championships* is active, enter your custom championship segment name.
    - Enter a **Set ID** (e.g., `001` or `S1-001`).
 2. **Author Part 2 — Golden Problem Matrix (10 Questions Required):**

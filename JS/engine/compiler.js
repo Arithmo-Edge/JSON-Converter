@@ -45,6 +45,7 @@ export function initCompiler(refs, state) {
     const segmentVal = getActiveSegmentValue(refs);
     const setIdVal = refs.setId.value.trim();
     const hubVal = refs.hub.value.trim();
+    const roundVal = refs.roundInfo.value.trim();
 
     const rows = Array.from(
       refs.questionInputWrapper.querySelectorAll(".question-row"),
@@ -77,6 +78,7 @@ export function initCompiler(refs, state) {
       segment: segmentVal,
       set_id: setIdVal,
       hub: hubVal,
+      round: roundVal,
       tags_visibility: "unrated_practice_only",
       hidden_during_live_contest: true,
       problem_count: 10,

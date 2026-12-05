@@ -17,6 +17,85 @@ export function getActiveSegmentValue(refs) {
   return getActiveSegmentElement(refs).value.trim();
 }
 
+export function validateRoundInfo(refs) {
+  const customMode = isCustomSegmentMode(refs.hub);
+  const val = refs.roundInfo.value.trim();
+
+  if (val === "") {
+    return {
+      valid: false,
+      inlineError: customMode
+        ? "Contest & Round Name is required."
+        : "Round Number is required (digits only).",
+      statusError: customMode
+        ? "Enter Contest & Round Name"
+        : "Enter Round Number",
+    };
+  }
+
+  if (customMode) {
+    if (!/[a-zA-Z]/.test(val)) {
+      return {
+        valid: false,
+        inlineError:
+          "Contest & Round Name cannot be numbers only (must contain alphabetical text).",
+        statusError:
+          "Custom Contest requires Round Name with text, not numbers only",
+      };
+    }
+    return { valid: true, inlineError: "", statusError: "" };
+  }
+
+  if (!/^\d+$/.test(val)) {
+    return {
+      valid: false,
+      inlineError: "Round Number must contain digits only (e.g., 1, 05, 12).",
+      statusError: "Round Number must be numeric",
+    };
+  }
+
+  return { valid: true, inlineError: "", statusError: "" };
+}
+
+export function syncRoundMode(refs) {
+  const customMode = isCustomSegmentMode(refs.hub);
+
+  if (customMode) {
+    refs.roundLabelText.textContent = "Contest & Round Name ";
+    refs.roundHint.textContent =
+      "(Full Contest & Round Title — Text Required)";
+    refs.roundInfo.placeholder =
+      "Contest & Round Name (e.g., Winter Invitational Round 1 — numbers only not allowed)";
+  } else {
+    refs.roundLabelText.textContent = "Round Number ";
+    refs.roundHint.textContent = "(Digits Only e.g. 1, 05, 12)";
+    refs.roundInfo.placeholder = "Round Number (e.g., 1, 05, 12)";
+  }
+
+  const hasValue = refs.roundInfo.value.trim() !== "";
+  const wasTouched =
+    refs.roundInfo.dataset.touched === "true" ||
+    refs.roundInfo.classList.contains("invalid") ||
+    refs.roundInfo.classList.contains("valid");
+
+  if (hasValue || wasTouched) {
+    const result = validateRoundInfo(refs);
+    if (result.valid) {
+      refs.roundInfo.classList.remove("invalid");
+      refs.roundInfo.classList.add("valid");
+      refs.errRoundInfo.style.display = "none";
+    } else {
+      refs.roundInfo.classList.remove("valid");
+      refs.roundInfo.classList.add("invalid");
+      refs.errRoundInfo.textContent = result.inlineError;
+      refs.errRoundInfo.style.display = "block";
+    }
+  } else {
+    refs.roundInfo.classList.remove("valid", "invalid");
+    refs.errRoundInfo.style.display = "none";
+  }
+}
+
 export function syncSegmentMode(refs) {
   const customMode = isCustomSegmentMode(refs.hub);
 
@@ -55,10 +134,12 @@ export function checkFormValidation(refs) {
 
   const hubValid = refs.hub.value.trim() !== "";
   const customMode = isCustomSegmentMode(refs.hub);
+  const roundCheck = validateRoundInfo(refs);
   const segmentValid = getActiveSegmentValue(refs) !== "";
   const setIdValid = refs.setId.value.trim() !== "";
 
   if (!hubValid) missingRequirements.push("Select Main Hub");
+  if (!roundCheck.valid) missingRequirements.push(roundCheck.statusError);
   if (!segmentValid) {
     missingRequirements.push(
       customMode ? "Enter Custom Expert Segment" : "Select Expert Segment",
@@ -285,6 +366,7 @@ export function wireMetadataValidation(refs) {
   const attachMetaValidation = (el, errSpan, isHub = false) => {
     const handleMetaChange = () => {
       if (isHub) {
+        syncRoundMode(refs);
         syncSegmentMode(refs);
       }
       const valid = el.value.trim() !== "";
@@ -304,6 +386,26 @@ export function wireMetadataValidation(refs) {
     el.addEventListener("change", handleMetaChange);
     el.addEventListener("blur", handleMetaChange);
   };
+
+  const handleRoundChange = () => {
+    refs.roundInfo.dataset.touched = "true";
+    const result = validateRoundInfo(refs);
+    if (result.valid) {
+      refs.roundInfo.classList.remove("invalid");
+      refs.roundInfo.classList.add("valid");
+      refs.errRoundInfo.style.display = "none";
+    } else {
+      refs.roundInfo.classList.remove("valid");
+      refs.roundInfo.classList.add("invalid");
+      refs.errRoundInfo.textContent = result.inlineError;
+      refs.errRoundInfo.style.display = "block";
+    }
+    checkFormValidation(refs);
+  };
+
+  refs.roundInfo.addEventListener("input", handleRoundChange);
+  refs.roundInfo.addEventListener("change", handleRoundChange);
+  refs.roundInfo.addEventListener("blur", handleRoundChange);
 
   attachMetaValidation(refs.hub, refs.errHub, true);
   attachMetaValidation(refs.setId, refs.errSetId);
