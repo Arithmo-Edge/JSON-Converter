@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <!-- ======================================================================= -->
-    <!-- ARITHMO-EDGE: GOLDEN QUESTION BANK JSON GENERATOR — METADATA & OG SUITE -->
+    <!-- ARITHMO-EDGE: GOLDEN QUESTION BANK JSON GENERATOR — METADATA & SEO SUITE -->
     <!-- ======================================================================= -->
 
     <!-- 1. Core Encoding, Viewport & Primary SEO Metadata -->
@@ -12,31 +12,33 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
     />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Arithmo-Edge: Golden Question Bank JSON Generator</title>
     <meta
       name="description"
-      content="Official Co-Founders' authoring studio for compiling 10-problem Expert Olympiad sets into Schema v1.2 JSON payloads across Number Theory, Algebra, Geometry, Combinatorics, and Mixed Mathematical Olympiad arenas with automated LaTeX conversion and single-value answer validation."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 60-char solve hints, and custom championship segments."
     />
     <meta
       name="keywords"
-      content="Arithmo-Edge, Olympiad Edge, Golden Question Bank, JSON Generator, Olympiad Math Authoring, LaTeX Math Compiler, Number Theory, Algebra, Geometry, Combinatorics, Mixed Mathematical Olympiad, Expert Segment Vault, Rayaan Tasnim"
+      content="Arithmo-Edge, Olympiad Edge, Golden Question Bank, JSON Generator, Olympiad Math JSON Generator, LaTeX Problem Converter, Competitive Math Question Bank Builder, Schema v1.2, Solve Hint Validator, GitHub Tag Chips, Sunday Grand Contest, Custom Seasonal Championships, Number Theory, Algebra, Geometry, Combinatorics, Mixed Mathematical Olympiad, Rayaan Tasnim"
     />
-    <meta
-      name="author"
-      content="Rayaan Tasnim — Founder & Chief System Architect, Arithmo-Edge"
-    />
+    <meta name="author" content="Rayaan Tasnim" />
     <meta name="creator" content="Rayaan Tasnim" />
     <meta name="publisher" content="Arithmo-Edge (Powered by Olympiad Edge)" />
     <meta name="copyright" content="© Arithmo-Edge. All Rights Reserved." />
+    <link
+      rel="canonical"
+      href="https://arithmo-edge.github.io/JSON-Converter/"
+    />
 
-    <!-- 2. Search Engine Indexing & Security Directives (Private Internal Authoring Tool) -->
-    <meta name="robots" content="index, follow, archive, snippet" />
+    <!-- 2. Search Engine Indexing & Security Directives -->
+    <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- 3. Cyber-Olympiad Browser Chrome & PWA App Capabilities -->
     <meta
       name="application-name"
-      content="Arithmo-Edge Golden JSON Vault Generator"
+      content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
     <meta name="apple-mobile-web-app-title" content="Arithmo JSON Forge" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -45,11 +47,11 @@
       content="black-translucent"
     />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#0B0F19" />
-    <meta name="msapplication-TileColor" content="#0B0F19" />
+    <meta name="theme-color" content="#0a0910" />
+    <meta name="msapplication-TileColor" content="#0a0910" />
     <meta name="color-scheme" content="dark light" />
 
-    <!-- 4. Open Graph (OG) Protocol Metadata (No Image Tags Included) -->
+    <!-- 4. Open Graph (OG) Protocol Metadata -->
     <meta property="og:type" content="website" />
     <meta
       property="og:site_name"
@@ -58,16 +60,27 @@
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:title"
-      content="Arithmo-Edge: Golden Question Bank JSON Generator (Schema v1.2)"
+      content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
     <meta
       property="og:description"
-      content="Compile 10-question Expert Olympiad problem sets with per-problem unrated tags, automated plain-to-LaTeX equation formatting, and deterministic single-value answers into standardized Arithmo-Edge Golden Vault JSON files."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 60-char solve hints, and custom championship segments."
     />
-    <meta property="og:url" content="https://github.io" />
+    <meta
+      property="og:url"
+      content="https://arithmo-edge.github.io/JSON-Converter/"
+    />
+    <meta
+      property="og:image"
+      content="https://arithmo-edge.github.io/JSON-Converter/favicon.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Arithmo-Edge: Golden Question Bank JSON Generator"
+    />
 
-    <!-- 5. Twitter / X Card Metadata (Text Summary Card — No Image Tags Included) -->
-    <meta name="twitter:card" content="summary" />
+    <!-- 5. Twitter / X Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ArithmoEdge" />
     <meta name="twitter:creator" content="@RayaanTasnim" />
     <meta
@@ -76,146 +89,70 @@
     />
     <meta
       name="twitter:description"
-      content="Co-Founders' precision JSON compiler for Expert Olympiad problem banks across 5 core mathematical hubs with instant LaTeX conversion and one-click file export."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 60-char solve hints, and custom championship segments."
+    />
+    <meta
+      name="twitter:image"
+      content="https://arithmo-edge.github.io/JSON-Converter/favicon.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
 
     <!-- 6. Schema.org JSON-LD Structured Application Metadata -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@graph": [
-          {
+        "@type": "WebApplication",
+        "name": "Arithmo-Edge: Golden Question Bank JSON Generator",
+        "alternateName": "Arithmo-Edge JSON Converter",
+        "url": "https://arithmo-edge.github.io/JSON-Converter/",
+        "description": "Browser-based authoring studio for compiling 10-problem Expert Olympiad sets into Schema v1.2 JSON payloads across Number Theory, Algebra, Geometry, Combinatorics and Permutation, Mixed Mathematical Olympiad, Sunday Grand Contest, and Custom Seasonal Championships with automated plain-to-LaTeX conversion, GitHub-style tag chips, and mandatory 60-character solve hints.",
+        "applicationCategory": ["DeveloperApplication", "EducationalApplication"],
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript and a modern HTML5-compliant web browser.",
+        "softwareVersion": "1.2",
+        "inLanguage": "en-US",
+        "image": "https://arithmo-edge.github.io/JSON-Converter/favicon.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Rayaan Tasnim",
+          "jobTitle": "Founder & Chief System Architect",
+          "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Arithmo-Edge",
+          "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://arithmo-edge.github.io/JSON-Converter/favicon.jpg"
+          },
+          "parentOrganization": {
             "@type": "Organization",
-            "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#organization",
-            "name": "Arithmo-Edge",
-            "alternateName": "Olympiad Edge",
-            "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/",
-            "logo": "https://arithmo-edge.github.io/Introductory-Landing-Page/favicon.jpg",
-            "email": "rayaantasnim@gmail.com",
-            "areaServed": "Worldwide",
-            "founder": [
-              {
-                "@type": "Person",
-                "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim",
-                "name": "Rayaan Tasnim",
-                "jobTitle": "Founder & Chief System Architect",
-                "email": "rayaantasnim@gmail.com",
-                "sameAs": [
-                  "https://github.com",
-                  "https://github.com/Arithmo-Edge"
-                ]
-              },
-              {
-                "@type": "Person",
-                "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#jalees-habib",
-                "name": "Jalees Habib",
-                "jobTitle": "Co-Founder & Chief Mathematical Engineer",
-                "sameAs": [
-                  "https://www.youtube.com/@jaleeshabib",
-                  "https://www.chess.com/member/jaiees"
-                ]
-              }
-            ],
-            "sameAs": [
-              "https://github.com",
-              "https://github.com/Arithmo-Edge",
-              "https://www.youtube.com/@jaleeshabib",
-              "https://www.chess.com/member/jaiees",
-              "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#website",
-            "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/",
-            "name": "Arithmo-Edge",
-            "alternateName": "Olympiad Edge",
-            "description": "The World's First Real-Time ELO-Rated Competitive Mathematics & Olympiad Mega-Ecosystem, Powered by Olympiad Edge.",
-            "inLanguage": "en-US",
-            "publisher": {
-              "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#organization"
-            },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://arithmo-edge.github.io/Introductory-Landing-Page/?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://arithmo-edge.github.io/JSON-Converter/#webpage",
-            "url": "https://arithmo-edge.github.io/JSON-Converter/",
-            "name": "Arithmo-Edge: Golden Question Bank JSON Generator | Schema v1.2 Tool",
-            "description": "Author and compile standardized competitive mathematics problem sets into Schema v1.2 JSON payloads for Arithmo-Edge (powered by Olympiad Edge) with automated KaTeX/LaTeX conversion, 5 core arenas, 4 calibrated difficulty tiers (Apprentice, Intermediate, Vanguard, Apex), strict 10-question matrix enforcement (q_index 1-10), contest-security flags (hidden_during_live_contest: true), and zero-friction export.",
-            "inLanguage": "en-US",
-            "isPartOf": {
-              "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#website"
-            },
-            "about": {
-              "@id": "https://arithmo-edge.github.io/JSON-Converter/#json-converter-app"
-            },
-            "publisher": {
-              "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#organization"
-            },
-            "mainEntity": {
-              "@id": "https://arithmo-edge.github.io/JSON-Converter/#json-converter-app"
-            },
-            "breadcrumb": {
-              "@id": "https://arithmo-edge.github.io/JSON-Converter/#breadcrumb"
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": "https://arithmo-edge.github.io/JSON-Converter/#breadcrumb",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://arithmo-edge.github.io/Introductory-Landing-Page/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Golden Question Bank JSON Generator",
-                "item": "https://arithmo-edge.github.io/JSON-Converter/"
-              }
-            ]
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://arithmo-edge.github.io/JSON-Converter/#json-converter-app",
-            "name": "Arithmo-Edge: Golden Question Bank JSON Generator",
-            "alternateName": "Arithmo-Edge JSON Converter",
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "Web",
-            "softwareVersion": "Schema v1.2",
-            "url": "https://arithmo-edge.github.io/JSON-Converter/",
-            "creator": {
-              "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim"
-            },
-            "provider": {
-              "@id": "https://arithmo-edge.github.io/Introductory-Landing-Page/#organization"
-            },
-            "description": "Specialized browser-based authoring and compilation tool built to standardize competitive mathematics problem sets for the Arithmo-Edge Olympiad ecosystem (powered by Olympiad Edge). Transforms raw mathematical problems into validated, production-ready Schema v1.2 JSON payloads complete with automated KaTeX/LaTeX formatting, difficulty segmentation across 5 core arenas (Number Theory, Algebra, Geometry, Combinatorics & Permutation, and Mixed Mathematical Olympiad) and 4 calibrated ELO difficulty tiers (Apprentice, Intermediate, Vanguard, and Apex), strict 10-problem matrix enforcement (q_index 1-10) with deterministic single-value answers and dual plain-text/LaTeX representations, per-question topic tags with hidden_during_live_contest: true to prevent topic spoilers during live rated contests, and zero-friction one-click clipboard copy and .json download for ingestion into the private Arithmo-Edge-Golden-Vault CI/CD verification pipeline (SymPy verification, plagiarism gating, and Cloudflare Worker edge delivery). Built with HTML5, CSS3, and Vanilla JavaScript on GitHub Pages.",
-            "featureList": [
-              "Structured Metadata Configuration: Organizes problem sets across 5 core Olympiad arenas (Number Theory, Algebra, Geometry, Combinatorics & Permutation, and Mixed Mathematical Olympiad) and 4 calibrated ELO difficulty tiers (Apprentice, Intermediate, Vanguard, and Apex)",
-              "Strict 10-Problem Matrix Enforcement: Guides authors through building standardized 10-question sets (q_index 1-10) with deterministic single-value answers and dual plain-text/LaTeX representations",
-              "Automated LaTeX Conversion & Tagging: Converts mathematical expressions into KaTeX-ready syntax and attaches per-question topic tags configured with hidden_during_live_contest: true to stay hidden during live rated contests and prevent topic spoilers",
-              "Zero-Friction Export: Compiles payloads directly in the browser with one-click clipboard copying and .json file downloads ready for ingestion into the private Arithmo-Edge-Golden-Vault CI/CD verification pipeline",
-              "Tech Stack & Downstream Pipeline: Built with HTML5, CSS3, and Vanilla JavaScript hosted on GitHub Pages using custom Schema v1.2 JSON designed for SymPy verification, plagiarism gating, and Cloudflare Worker edge delivery"
-            ]
+            "name": "Olympiad Edge"
           }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Automated plain-math to KaTeX/LaTeX equation conversion for fractions, roots, exponents, and relational operators",
+          "GitHub-style interactive tag chips with Space-key creation, duplicate prevention, and click or Backspace removal",
+          "Mandatory Solve Hint enforcement requiring a minimum of 60 characters with a live character counter",
+          "Dynamic Main Hub selection including Sunday Grand Contest and Custom Seasonal Championships with conditional segment input",
+          "Strict 10-question matrix enforcement (q_index 1-10) with real-time validation status and duplicate-statement detection",
+          "Schema v1.2 JSON compilation with 5-second progress loader, abort control, clipboard copy, and sanitized .json download",
+          "Cyberpunk Dark Mode and Clean Light Mode theme toggle persisted in local storage"
         ]
       }
     </script>
 
     <!-- ======================================================================= -->
 
-    <title>Arithmo-Edge: Golden Question Bank JSON Generator</title>
     <link rel="icon" type="image/jpeg" href="favicon.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

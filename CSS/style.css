@@ -16,6 +16,8 @@
   --fieldset-bg: rgba(10, 9, 16, 0.4);
   --code-bg: #050408;
   --footer-border: rgba(168, 85, 247, 0.15);
+  --input-bg: #1c192b;
+  --input-border: rgba(168, 85, 247, 0.38);
 }
 
 body.light-theme {
@@ -36,6 +38,8 @@ body.light-theme {
   --fieldset-bg: rgba(241, 245, 249, 0.6);
   --code-bg: #0f172a;
   --footer-border: rgba(124, 58, 237, 0.15);
+  --input-bg: var(--bg-color);
+  --input-border: var(--border-color);
 }
 
 * {
@@ -367,8 +371,8 @@ input[type="url"],
 select,
 textarea {
   width: 100%;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   padding: 12px 16px;
   color: var(--text-main);
@@ -394,7 +398,7 @@ input[readonly].locked-mode-field {
 
 select {
   color-scheme: dark;
-  background-color: var(--bg-color);
+  background-color: var(--input-bg);
   color: var(--text-main);
   cursor: pointer;
 }
@@ -427,7 +431,7 @@ select:focus,
 textarea:focus {
   border-color: var(--primary-neon);
   box-shadow: var(--shadow-cyan);
-  background-color: var(--bg-color);
+  background-color: var(--input-bg);
 }
 
 input.invalid,
@@ -461,8 +465,8 @@ textarea.valid,
 .tag-chip-container {
   width: 100%;
   min-height: 46px;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   padding: 8px 12px;
   display: flex;
@@ -477,6 +481,7 @@ textarea.valid,
 .tag-chip-container:focus-within {
   border-color: var(--primary-neon);
   box-shadow: var(--shadow-cyan);
+  background-color: var(--input-bg);
 }
 
 .tag-chip {
