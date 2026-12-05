@@ -17,6 +17,17 @@ export function getActiveSegmentValue(refs) {
   return getActiveSegmentElement(refs).value.trim();
 }
 
+function setCylinderFill(el, percent, stage = "") {
+  if (!el) return;
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  el.style.setProperty("--fill-percent", `${clamped}%`);
+  if (stage) {
+    el.dataset.fillStage = stage;
+  } else {
+    delete el.dataset.fillStage;
+  }
+}
+
 export function validateRoundInfo(refs) {
   const customMode = isCustomSegmentMode(refs.hub);
   const val = refs.roundInfo.value.trim();
@@ -147,6 +158,22 @@ export function checkFormValidation(refs) {
   }
   if (!setIdValid) missingRequirements.push("Enter Set ID");
 
+  // Update Liquid Cylinder Fill for Metadata Inputs
+  setCylinderFill(refs.hub, hubValid ? 100 : 0);
+  setCylinderFill(
+    refs.roundInfo,
+    roundCheck.valid ? 100 : refs.roundInfo.value.trim() !== "" ? 55 : 0,
+  );
+  setCylinderFill(
+    refs.segmentSelect,
+    refs.segmentSelect.value.trim() !== "" ? 100 : 0,
+  );
+  setCylinderFill(
+    refs.segmentCustom,
+    refs.segmentCustom.value.trim() !== "" ? 100 : 0,
+  );
+  setCylinderFill(refs.setId, setIdValid ? 100 : 0);
+
   const rows = Array.from(
     refs.questionInputWrapper.querySelectorAll(".question-row"),
   );
@@ -237,50 +264,63 @@ export function checkFormValidation(refs) {
       ansEl.dataset.touched === "true" ||
       solveHintEl.dataset.touched === "true";
 
-    // Statement input border state
+    // Statement input border state & liquid fill
     if (!hasStmt) {
       stmtEl.classList.remove("valid", "invalid");
       if (anyTouched) stmtEl.classList.add("invalid");
+      setCylinderFill(stmtEl, 0);
     } else if (isDup) {
       stmtEl.classList.remove("valid");
       stmtEl.classList.add("invalid");
+      setCylinderFill(stmtEl, 55);
     } else {
       stmtEl.classList.remove("invalid");
       stmtEl.classList.add("valid");
+      setCylinderFill(stmtEl, 100);
     }
 
-    // Tag chip container border state
+    // Tag chip container border state & liquid fill
     if (hasTags) {
       tagContainer.classList.remove("invalid");
       tagContainer.classList.add("valid");
+      setCylinderFill(tagContainer, 100);
     } else if (anyTouched || tagPending !== "") {
       tagContainer.classList.remove("valid");
       tagContainer.classList.add("invalid");
+      setCylinderFill(tagContainer, tagPending !== "" ? 55 : 0);
     } else {
       tagContainer.classList.remove("valid", "invalid");
+      setCylinderFill(tagContainer, 0);
     }
 
-    // Answer input border state
+    // Answer input border state & liquid fill
     if (hasAns) {
       ansEl.classList.remove("invalid");
       ansEl.classList.add("valid");
+      setCylinderFill(ansEl, 100);
     } else if (anyTouched) {
       ansEl.classList.remove("valid");
       ansEl.classList.add("invalid");
+      setCylinderFill(ansEl, 0);
     } else {
       ansEl.classList.remove("valid", "invalid");
+      setCylinderFill(ansEl, 0);
     }
 
-    // Solve Hint live character counter & border state
+    // Solve Hint live character counter, proportional liquid fill & border state
     hintCounterEl.textContent = hasValidHint
       ? `${hintLen} / ${MIN_HINT_CHARS} min chars ✓`
       : `${hintLen} / ${MIN_HINT_CHARS} min chars`;
+
+    const hintFillPercent =
+      hintLen === 0 ? 0 : Math.min(100, (hintLen / MIN_HINT_CHARS) * 100);
 
     if (hasValidHint) {
       solveHintEl.classList.remove("invalid");
       solveHintEl.classList.add("valid");
       hintCounterEl.classList.remove("under-min");
       hintCounterEl.classList.add("met-min");
+      setCylinderFill(solveHintEl, 100, "full");
     } else {
       solveHintEl.classList.remove("valid");
       solveHintEl.classList.add("invalid");
@@ -290,6 +330,11 @@ export function checkFormValidation(refs) {
       } else {
         hintCounterEl.classList.remove("under-min");
       }
+      setCylinderFill(
+        solveHintEl,
+        hintFillPercent,
+        hintFillPercent > 0 && hintFillPercent < 50 ? "low" : "",
+      );
     }
 
     // Inline card error hint

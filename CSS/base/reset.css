@@ -46,7 +46,7 @@ body {
     color 0.3s ease;
 }
 
-/* Ambient Cyber Grid Background Effect */
+/* Ambient Cyber Grid & Radial Obsidian Depth Glow */
 body::before {
   content: "";
   position: fixed;
@@ -55,13 +55,25 @@ body::before {
   width: 100vw;
   height: 100vh;
   background:
-    linear-gradient(var(--bg-color), var(--bg-color)),
+    radial-gradient(
+      ellipse 70% 45% at 50% 18%,
+      var(--ambient-glow-1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 80% 70%,
+      var(--ambient-glow-2),
+      transparent 70%
+    ),
     linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px),
-    linear-gradient(var(--grid-line-color) 1px, transparent 1px);
+    linear-gradient(var(--grid-line-color) 1px, transparent 1px),
+    var(--bg-color);
   background-size:
     100% 100%,
+    100% 100%,
     30px 30px,
-    30px 30px;
+    30px 30px,
+    100% 100%;
   z-index: -1;
   pointer-events: none;
 }

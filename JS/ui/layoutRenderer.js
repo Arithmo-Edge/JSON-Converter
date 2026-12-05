@@ -492,17 +492,28 @@ export function renderAppLayout(mountElement) {
     ],
   );
 
-  // 5. FOOTER
+  // 5. FOOTER (Cyber-Tech Studio Footer)
   const footer = el("footer", {}, [
-    el("p", {}, [
-      "Authorized by Rayaan Tasnim ",
-      el("br"),
-      "© All Rights Reserved",
-    ]),
-    el("p", {}, [
-      "© Arithmo-Edge ",
-      el("br"),
-      "Powered by Olympiad Edge",
+    el("div", { className: "footer-inner" }, [
+      el("div", { className: "footer-brand" }, [
+        el("span", {
+          className: "footer-brand-title",
+          textContent: "⚡ ARITHMO-EDGE // GOLDEN VAULT STUDIO",
+        }),
+        el("span", {
+          className: "footer-brand-sub",
+          textContent: "Powered by Olympiad Edge",
+        }),
+      ]),
+      el("div", {
+        className: "footer-center-badge",
+        textContent: "SCHEMA v1.2 • CLIENT-SIDE DETERMINISTIC ENGINE",
+      }),
+      el("div", {
+        className: "footer-meta",
+        textContent:
+          "Authorized by Rayaan Tasnim • © 2026 Arithmo-Edge. All Rights Reserved.",
+      }),
     ]),
   ]);
 
