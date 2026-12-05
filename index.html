@@ -171,9 +171,24 @@
       src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
       crossorigin="anonymous"
     ></script>
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("df_theme") || "light";
+          if (savedTheme === "light") {
+            document.documentElement.classList.add("light-theme");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./CSS/main.css" />
   </head>
   <body>
+    <script>
+      if (document.documentElement.classList.contains("light-theme")) {
+        document.body.classList.add("light-theme");
+      }
+    </script>
     <div id="app"></div>
     <script type="module" src="./JS/main.js"></script>
   </body>

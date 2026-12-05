@@ -57,8 +57,8 @@ export function renderAppLayout(mountElement) {
   });
   const desktopThemeBtn = el("button", {
     className: "mode-toggle-btn theme-toggle-target",
-    textContent: "🌙",
-    attributes: { type: "button", title: "Toggle Theme" },
+    textContent: "☀️",
+    attributes: { type: "button", title: "Light Matrix Active" },
   });
   const desktopNavControls = el(
     "div",
@@ -85,8 +85,8 @@ export function renderAppLayout(mountElement) {
 
   const mobileThemeBtn = el("button", {
     className: "mode-toggle-btn theme-toggle-target",
-    textContent: "🌙",
-    attributes: { type: "button", title: "Toggle Theme" },
+    textContent: "☀️",
+    attributes: { type: "button", title: "Light Matrix Active" },
   });
   const mobileDraftBadge = el("div", {
     className: "draft-badge draft-display-target",

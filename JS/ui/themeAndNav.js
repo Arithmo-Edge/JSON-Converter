@@ -29,8 +29,8 @@ export function initThemeAndNav({
     }
   });
 
-  // Light / Dark Theme Toggle Logic
-  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+  // Light / Dark Theme Toggle Logic (Default: Light Mode)
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
 
   const applyTheme = (theme) => {
     const isLight = theme === "light";
