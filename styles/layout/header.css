@@ -220,3 +220,21 @@ body.light-theme .mobile-nav-drawer {
   color: var(--text-main);
   letter-spacing: 0.5px;
 }
+
+@media (max-width: 768px) {
+  header {
+    padding: 14px 20px;
+  }
+
+  .header-status {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .mobile-nav-drawer {
+    display: flex;
+  }
+}

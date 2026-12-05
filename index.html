@@ -15,23 +15,23 @@
     <title>Arithmo-Edge: Golden Question Bank JSON Generator</title>
     <meta
       name="description"
-      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 30-char solve hints, and custom championship segments."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, min 3 problem tag pills, 30-char solve hints, live KaTeX math preview, and custom seasonal championship segments."
     />
     <meta
       name="keywords"
-      content="Arithmo-Edge, Olympiad Edge, Golden Question Bank, JSON Generator, Olympiad Math JSON Generator, LaTeX Problem Converter, Competitive Math Question Bank Builder, Schema v1.2, Solve Hint Validator, GitHub Tag Chips, Sunday Grand Contest, Custom Seasonal Championships, Number Theory, Algebra, Geometry, Combinatorics, Mixed Mathematical Olympiad, Rayaan Tasnim"
+      content="Arithmo-Edge, Olympiad Edge, Golden Question Bank, JSON Generator, Olympiad Math JSON Generator, LaTeX Problem Converter, KaTeX Math Preview, Competitive Math Question Bank Builder, Schema v1.2, Solve Hint Validator, GitHub Tag Chips, Sunday Grand Contest, Custom Seasonal Championships, Number Theory, Algebra, Geometry, Combinatorics and Permutation, Mixed Mathematical Olympiad, Rayaan Tasnim"
     />
     <meta name="author" content="Rayaan Tasnim" />
     <meta name="creator" content="Rayaan Tasnim" />
     <meta name="publisher" content="Arithmo-Edge (Powered by Olympiad Edge)" />
-    <meta name="copyright" content="© Arithmo-Edge. All Rights Reserved." />
+    <meta name="copyright" content="© 2026 Arithmo-Edge. All Rights Reserved." />
     <link
       rel="canonical"
       href="https://arithmo-edge.github.io/JSON-Converter/"
     />
 
     <!-- 2. Search Engine Indexing & Security Directives -->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -48,8 +48,18 @@
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#0a0910" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f8fafc"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0a0910"
+    />
     <meta name="msapplication-TileColor" content="#0a0910" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- 4. Open Graph (OG) Protocol Metadata -->
     <meta property="og:type" content="website" />
@@ -64,7 +74,7 @@
     />
     <meta
       property="og:description"
-      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 30-char solve hints, and custom championship segments."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, min 3 tag pills, 30-char solve hints, live KaTeX preview, and custom championship segments."
     />
     <meta
       property="og:url"
@@ -75,6 +85,11 @@
       content="https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg"
     />
     <meta
+      property="og:image:secure_url"
+      content="https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
       property="og:image:alt"
       content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
@@ -84,12 +99,16 @@
     <meta name="twitter:site" content="@ArithmoEdge" />
     <meta name="twitter:creator" content="@RayaanTasnim" />
     <meta
+      name="twitter:url"
+      content="https://arithmo-edge.github.io/JSON-Converter/"
+    />
+    <meta
       name="twitter:title"
       content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
     <meta
       name="twitter:description"
-      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, tag chips, 30-char solve hints, and custom championship segments."
+      content="Compile 10-problem Olympiad sets into Schema v1.2 JSON with automated LaTeX conversion, min 3 tag pills, 30-char solve hints, live KaTeX preview, and custom championship segments."
     />
     <meta
       name="twitter:image"
@@ -100,53 +119,125 @@
       content="Arithmo-Edge: Golden Question Bank JSON Generator"
     />
 
-    <!-- 6. Schema.org JSON-LD Structured Application Metadata -->
+    <!-- 6. Multi-Entity Schema.org JSON-LD (@graph Architecture) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Arithmo-Edge: Golden Question Bank JSON Generator",
-        "alternateName": "Arithmo-Edge JSON Converter",
-        "url": "https://arithmo-edge.github.io/JSON-Converter/",
-        "description": "Browser-based authoring studio for compiling 10-problem Expert Olympiad sets into Schema v1.2 JSON payloads across Number Theory, Algebra, Geometry, Combinatorics and Permutation, Mixed Mathematical Olympiad, Sunday Grand Contest, and Custom Seasonal Championships with automated plain-to-LaTeX conversion, GitHub-style tag chips, and mandatory 30-character solve hints.",
-        "applicationCategory": ["DeveloperApplication", "EducationalApplication"],
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript and a modern HTML5-compliant web browser.",
-        "softwareVersion": "1.2",
-        "inLanguage": "en-US",
-        "image": "https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg",
-        "author": {
-          "@type": "Person",
-          "name": "Rayaan Tasnim",
-          "jobTitle": "Founder & Chief System Architect",
-          "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Arithmo-Edge",
-          "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg"
-          },
-          "parentOrganization": {
+        "@graph": [
+          {
             "@type": "Organization",
-            "name": "Olympiad Edge"
+            "@id": "https://arithmo-edge.github.io/#organization",
+            "name": "Arithmo-Edge",
+            "alternateName": "Arithmo-Edge — Powered by Olympiad Edge",
+            "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg"
+            },
+            "founder": {
+              "@id": "https://arithmo-edge.github.io/#person-rayaan"
+            },
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Olympiad Edge"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://arithmo-edge.github.io/#person-rayaan",
+            "name": "Rayaan Tasnim",
+            "jobTitle": "Founder & Chief System Architect",
+            "url": "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim",
+            "worksFor": {
+              "@id": "https://arithmo-edge.github.io/#organization"
+            },
+            "sameAs": [
+              "https://github.com/rayaantasnim",
+              "https://arithmo-edge.github.io/Introductory-Landing-Page/pioneers.html#rayaan-tasnim"
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/JSON-Converter/#webapp",
+            "name": "Arithmo-Edge: Golden Question Bank JSON Generator",
+            "alternateName": "Arithmo-Edge JSON Converter",
+            "url": "https://arithmo-edge.github.io/JSON-Converter/",
+            "description": "Browser-based authoring studio for compiling 10-problem Expert Olympiad sets into Schema v1.2 JSON payloads across Number Theory, Algebra, Geometry, Combinatorics and Permutation, Mixed Mathematical Olympiad, Sunday Grand Contest, and Custom Seasonal Championships with automated plain-to-LaTeX conversion, GitHub-style tag chips (minimum 3 tags), and mandatory 30-character solve hints.",
+            "applicationCategory": [
+              "DeveloperApplication",
+              "EducationalApplication"
+            ],
+            "applicationSubCategory": "Mathematical Olympiad Authoring & Schema Compilation Studio",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript, ES6 Modules, and a modern HTML5-compliant web browser.",
+            "softwareVersion": "1.2",
+            "inLanguage": "en-US",
+            "isAccessibleForFree": true,
+            "image": "https://arithmo-edge.github.io/JSON-Converter/assets/icons/favicon.jpg",
+            "author": {
+              "@id": "https://arithmo-edge.github.io/#person-rayaan"
+            },
+            "creator": {
+              "@id": "https://arithmo-edge.github.io/#person-rayaan"
+            },
+            "publisher": {
+              "@id": "https://arithmo-edge.github.io/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Automated plain-math to KaTeX/LaTeX equation conversion for fractions, roots, exponents, and relational operators",
+              "Real-time KaTeX math preview rendered directly beneath every problem statement input",
+              "GitHub-style interactive tag chips with Space-key creation, duplicate prevention, proportional liquid cylinder fill, and click or Backspace removal (minimum 3 tags per problem)",
+              "Mandatory Solve Hint enforcement requiring a minimum of 30 characters with a live character counter and proportional cylinder gauge",
+              "Dynamic Main Hub selection including Sunday Grand Contest and Custom Seasonal Championships with conditional segment input",
+              "Strict 10-question matrix enforcement (q_index 1-10) with real-time validation status, collapsible cards, and duplicate-statement detection",
+              "Schema v1.2 JSON compilation with 5-second dual-progress loader, abort control, clipboard copy, and sanitized .json download",
+              "Auto-saved localStorage drafts and Clean Light Mode / Cyberpunk Dark Mode theme toggle"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://arithmo-edge.github.io/JSON-Converter/#howto",
+            "name": "How to Compile a 10-Problem Olympiad Golden Question Bank JSON Set",
+            "description": "Step-by-step guide to configuring Olympiad metadata, authoring 10 validated math problems with KaTeX previews, and exporting a deterministic Schema v1.2 JSON dataset.",
+            "totalTime": "PT10M",
+            "tool": [
+              {
+                "@type": "HowToTool",
+                "name": "Arithmo-Edge: Golden Question Bank JSON Generator"
+              }
+            ],
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Configure Golden Question Bank Metadata",
+                "text": "Select a Main Hub (such as Number Theory, Sunday Grand Contest, or Custom Seasonal Championships), enter the Round Number or Contest & Round Name, choose an Expert Segment tier, and provide a Set ID."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Author the 10-Question Matrix",
+                "text": "Add all 10 unique questions (q_index 1 through 10). For each question, enter the Statement with live KaTeX preview, add at least 3 Problem Tag pills using Space, supply the Single-Value Answer, and write a Solve Hint of at least 30 characters."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Verify Schema v1.2 Validation Status",
+                "text": "Confirm that the sticky matrix progress pill reads 10 / 10 Ready and the validation status bar clears so the Generate Golden JSON button turns green."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Compile and Export JSON",
+                "text": "Submit the form to run the 5-second compilation loader, then copy the Schema v1.2 payload to your clipboard or download the sanitized .json file."
+              }
+            ]
           }
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "Automated plain-math to KaTeX/LaTeX equation conversion for fractions, roots, exponents, and relational operators",
-          "GitHub-style interactive tag chips with Space-key creation, duplicate prevention, and click or Backspace removal (minimum 3 tags per problem)",
-          "Mandatory Solve Hint enforcement requiring a minimum of 30 characters with a live character counter",
-          "Dynamic Main Hub selection including Sunday Grand Contest and Custom Seasonal Championships with conditional segment input",
-          "Strict 10-question matrix enforcement (q_index 1-10) with real-time validation status and duplicate-statement detection",
-          "Schema v1.2 JSON compilation with 5-second progress loader, abort control, clipboard copy, and sanitized .json download",
-          "Cyberpunk Dark Mode and Clean Light Mode theme toggle persisted in local storage"
         ]
       }
     </script>
@@ -181,7 +272,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./CSS/main.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
     <script>
@@ -190,6 +281,6 @@
       }
     </script>
     <div id="app"></div>
-    <script type="module" src="./JS/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

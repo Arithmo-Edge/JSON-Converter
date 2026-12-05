@@ -119,43 +119,36 @@ The application is built with zero build tools or bundlers, using organized asse
 
 ```text
 JSON-Converter/
-├── index.html                          # Minimal entry point (SEO, Open Graph, JSON-LD, KaTeX CDN, CSS/main.css, #app, JS/main.js)
+├── index.html                          # Entry point (SEO, Open Graph, Multi-Entity @graph JSON-LD, KaTeX CDN, styles/main.css, #app, src/main.js)
 ├── README.md                           # Application documentation
 ├── assets/
 │   └── icons/
 │       └── favicon.jpg                 # Application icon & social card image
-├── CSS/
+├── styles/
 │   ├── main.css                        # Master stylesheet importing sub-stylesheets in strict cascade order
 │   ├── base/
 │   │   ├── variables.css               # Dark cyberpunk & light theme CSS custom properties
-│   │   └── reset.css                   # Box-sizing reset, themed scrollbars, body & ambient cyber grid
+│   │   └── reset.css                   # Box-sizing reset, themed scrollbars, cyber grid & main container shell
 │   ├── layout/
 │   │   ├── header.css                  # Sticky header, status/draft badges, theme toggle & mobile drawer
-│   │   ├── container.css               # Main container layout, limit banner & form section wrapper
-│   │   └── footer.css                  # Footer typography & spacing
-│   ├── components/
-│   │   ├── forms.css                   # Fieldsets, inputs, selects, textareas & validation border states
-│   │   ├── tagChips.css                # GitHub-style tag chip container, pills & remove buttons
-│   │   ├── questionCard.css            # Micro-labels, solve hint counters, KaTeX preview & collapsible cards
-│   │   ├── validation.css              # Red validation status banner
-│   │   ├── buttons.css                 # Dynamic row controls & primary/refresh action buttons
-│   │   ├── output.css                  # Compiled JSON output card & export utility buttons
-│   │   ├── loader.css                  # 5-second dual-progress loader overlay & abort button
-│   │   └── stickyPill.css              # Floating sticky matrix progress pill
-│   └── responsive/
-│       └── breakpoints.css             # Tablet & mobile responsive overrides
-└── JS/
+│   │   └── footer.css                  # Clean 4-line centered footer typography & spacing
+│   └── components/
+│       ├── forms.css                   # Form shell, fieldsets, liquid cylinder inputs, validation banner & action buttons
+│       ├── question-card.css           # Micro-labels, GitHub-style tag chips, solve hint counters, KaTeX preview & collapsible cards
+│       └── modals.css                  # 5-second dual-progress loader overlay, compiled JSON output card & sticky progress pill
+└── src/
     ├── main.js                         # Application entry point & bootstrapper
     ├── config/
     │   └── constants.js                # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, MIN_TAGS_PER_QUESTION, hubs, segments, status pools)
+    ├── state/
+    │   └── draftManager.js             # Debounced localStorage auto-save, draft restoration & header badge pulse
+    ├── core/
+    │   ├── validator.js                # Real-time form validation engine, sticky progress & duplicate detection
+    │   └── latexConverter.js           # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
     ├── ui/
     │   ├── layoutRenderer.js           # Dynamically builds Header, Mobile Drawer, Form Fieldsets, Output Card, Loader & Footer
     │   ├── questionCard.js             # Builds Question Cards, Tag Chip inputs, KaTeX Live Preview & Solve Hint counters
     │   └── themeAndNav.js              # Handles Light/Dark theme persistence & Mobile Hamburger drawer interactions
-    ├── core/
-    │   ├── draftManager.js             # Debounced localStorage auto-save, draft restoration & header badge pulse
-    │   ├── validator.js                # Real-time form validation engine, sticky progress & duplicate detection
-    │   └── latexConverter.js           # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
     └── engine/
         ├── compiler.js                 # 5-second dual-progress loader animation, abort protocol & Schema v1.2 builder
         └── exportActions.js            # Clipboard copy, .json download, batch collapse, Regenerate & Refresh All controls

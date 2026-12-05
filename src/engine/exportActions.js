@@ -1,9 +1,9 @@
-import { clearDraft } from "../core/draftManager.js";
 import {
   checkFormValidation,
   syncRoundMode,
   syncSegmentMode,
 } from "../core/validator.js";
+import { clearDraft } from "../state/draftManager.js";
 import { initializeQuestions } from "../ui/questionCard.js";
 
 export function initExportActions(refs, state, draftSaver) {

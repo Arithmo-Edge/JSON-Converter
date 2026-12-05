@@ -1,10 +1,5 @@
 import { DEFAULT_FILENAME } from "./config/constants.js";
 import {
-  createDraftSaver,
-  loadDraft,
-  updateDraftBadges,
-} from "./core/draftManager.js";
-import {
   checkFormValidation,
   getActiveSegmentElement,
   syncRoundMode,
@@ -14,6 +9,11 @@ import {
 } from "./core/validator.js";
 import { initCompiler } from "./engine/compiler.js";
 import { initExportActions } from "./engine/exportActions.js";
+import {
+  createDraftSaver,
+  loadDraft,
+  updateDraftBadges,
+} from "./state/draftManager.js";
 import { renderAppLayout } from "./ui/layoutRenderer.js";
 import {
   createQuestionRow,

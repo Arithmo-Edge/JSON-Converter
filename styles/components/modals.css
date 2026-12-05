@@ -1,0 +1,312 @@
+/* Dual Progress Bar Loader Overlay (#0D1117), Output Card & Floating Sticky Pill */
+.output-section {
+  flex: 1;
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+
+.output-section.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.output-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.code-block-wrapper {
+  background: var(--code-bg);
+  border: 2px solid var(--secondary-neon);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--shadow-lime);
+  overflow-x: auto;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+pre {
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  color: #f3f4f6;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.output-utility-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+}
+
+.btn-copy {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid var(--primary-neon);
+  color: var(--primary-neon);
+}
+
+.btn-copy:hover {
+  background: var(--primary-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-cyan);
+}
+
+.btn-again {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+}
+
+body.light-theme .btn-again {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.btn-again:hover {
+  border-color: var(--text-main);
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+body.light-theme .btn-again:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Dual Progress Bar Loader Overlay Styles */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(13, 17, 23, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.loader-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loader-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(168, 85, 247, 0.25);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.circle-progress-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 25px;
+}
+
+.circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(168, 85, 247, 0.15);
+  stroke-width: 8;
+}
+
+.circle-fill {
+  fill: none;
+  stroke: var(--primary-neon);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.circle-timer-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fira Code", monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.linear-progress-wrapper {
+  width: 100%;
+  height: 6px;
+  background: rgba(168, 85, 247, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.linear-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--secondary-neon);
+  box-shadow: var(--shadow-lime);
+  transition: width 1s linear;
+}
+
+.loader-status-text {
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  color: var(--primary-neon);
+  text-align: center;
+  min-height: 24px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.btn-abort {
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--alert-neon);
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--alert-neon);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: inset 0 0 10px rgba(244, 63, 94, 0.2);
+  width: 100%;
+}
+
+.btn-abort:hover {
+  background: var(--alert-neon);
+  color: #ffffff;
+  box-shadow: var(--shadow-red);
+  transform: translateY(-2px);
+}
+
+/* Floating Sticky Progress Pill */
+.sticky-progress-pill {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  font-family: "Fira Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--primary-neon);
+  background: rgba(19, 17, 28, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-main);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(168, 85, 247, 0.3);
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+}
+
+body.light-theme .sticky-progress-pill {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-main);
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.14),
+    0 0 12px rgba(124, 58, 237, 0.2);
+}
+
+.sticky-progress-pill:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.sticky-progress-pill.ready-all {
+  border-color: var(--secondary-neon);
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--secondary-neon);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(16, 185, 129, 0.5);
+}
+
+body.light-theme .sticky-progress-pill.ready-all {
+  background: rgba(236, 253, 245, 0.96);
+  color: var(--secondary-neon);
+  box-shadow:
+    0 8px 24px rgba(5, 150, 105, 0.2),
+    0 0 16px rgba(5, 150, 105, 0.3);
+}
+
+.sticky-progress-pill.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+@media (max-width: 768px) {
+  .output-utility-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .output-section {
+    padding: 20px;
+  }
+
+  .sticky-progress-pill {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    text-align: center;
+    font-size: 0.72rem;
+    padding: 9px 12px;
+  }
+}
