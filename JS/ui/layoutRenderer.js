@@ -48,11 +48,11 @@ export function renderAppLayout(mountElement) {
   // 1. HEADER & MOBILE NAVIGATION DRAWER
   const desktopQuotaBadge = el("div", {
     className: "quota-badge quota-display-target",
-    textContent: "ALL OK ⚡",
+    textContent: "ALL OK ✓",
   });
   const desktopThemeBtn = el("button", {
     className: "mode-toggle-btn theme-toggle-target",
-    textContent: "⚡",
+    textContent: "🌙",
     attributes: { type: "button", title: "Toggle Theme" },
   });
   const desktopNavControls = el(
@@ -80,7 +80,7 @@ export function renderAppLayout(mountElement) {
 
   const mobileThemeBtn = el("button", {
     className: "mode-toggle-btn theme-toggle-target",
-    textContent: "⚡",
+    textContent: "🌙",
     attributes: { type: "button", title: "Toggle Theme" },
   });
 
@@ -95,7 +95,7 @@ export function renderAppLayout(mountElement) {
         }),
         el("div", {
           className: "quota-badge quota-display-target",
-          textContent: "UNLIMITED READY ⚡",
+          textContent: "UNLIMITED READY ✓",
         }),
       ]),
       el("div", { className: "mobile-drawer-row" }, [

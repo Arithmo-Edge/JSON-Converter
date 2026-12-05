@@ -40,7 +40,7 @@ export function initThemeAndNav({
         "title",
         isLight ? "Light Matrix Active" : "Dark Cyberpunk Active",
       );
-      btn.textContent = isLight ? "☀️" : "⚡";
+      btn.textContent = isLight ? "☀️" : "🌙";
     });
   };
 

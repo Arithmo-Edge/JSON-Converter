@@ -17,7 +17,7 @@ Manually writing and formatting 10-problem JSON datasets by hand is error-prone�
 ## 2. Key Features
 
 - **Cyberpunk Dark Mode & Clean Light Mode Toggle:**
-  Switch seamlessly between the high-contrast Cyberpunk Dark Matrix (`#0a0910` / `#1c192b`) and Clean Light Mode (`#f8fafc` / `#ffffff`) via the header toggle (`⚡` / `☀️`), with theme preference persisted in `localStorage`.
+  Switch seamlessly between the high-contrast Cyberpunk Dark Matrix (`#0a0910` / `#1c192b`) and Clean Light Mode (`#f8fafc` / `#ffffff`) via the header toggle (`🌙` / `☀️`), with theme preference persisted in `localStorage`.
 - **Dynamic Metadata Configuration:**
   Select from 7 Olympiad arenas in **Main Hub** (`Number Theory`, `Algebra`, `Geometry`, `Combinatorics and Permutation`, `Mixed Mathematical Olympiad`, `Sunday Grand Contest`, and `Custom Seasonal Championships`). Choosing **Custom Seasonal Championships** dynamically switches the **Expert Segment** selector into a custom text input for championship-specific tiers (e.g., `Winter Invitational 2026`).
 - **10-Question Matrix Builder & Live Validation:**
