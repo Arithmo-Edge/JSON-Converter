@@ -34,6 +34,7 @@ export function initThemeAndNav({
 
   const applyTheme = (theme) => {
     const isLight = theme === "light";
+    document.documentElement.classList.toggle("light-theme", isLight);
     document.body.classList.toggle("light-theme", isLight);
     themeToggleTargets.forEach((btn) => {
       btn.setAttribute(

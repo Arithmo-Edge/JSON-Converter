@@ -92,6 +92,9 @@ export function initCompiler(refs, state) {
 
     refs.formSection.style.display = "none";
     refs.formSection.classList.remove("blurred");
+    if (refs.stickyProgressPill) {
+      refs.stickyProgressPill.classList.add("hidden");
+    }
     refs.outputCard.style.display = "block";
     setTimeout(() => {
       refs.outputCard.classList.add("visible");

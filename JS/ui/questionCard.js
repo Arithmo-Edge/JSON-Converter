@@ -220,6 +220,10 @@ export function createQuestionRow({
   cardBody.className = "question-card-body";
 
   // 1. Question Statement
+  const stmtMicroLabel = document.createElement("span");
+  stmtMicroLabel.className = "q-field-micro-label q-field-micro-label--first";
+  stmtMicroLabel.textContent = "01 // QUESTION STATEMENT";
+
   const stmtInput = document.createElement("textarea");
   stmtInput.className = "q-statement-input";
   stmtInput.placeholder =
@@ -247,6 +251,10 @@ export function createQuestionRow({
   updatePreview();
 
   // 2. GitHub-Style Interactive Tag Chips Container
+  const tagsMicroLabel = document.createElement("span");
+  tagsMicroLabel.className = "q-field-micro-label";
+  tagsMicroLabel.textContent = "02 // PROBLEM TAGS (PRESS SPACE TO ADD)";
+
   const tags = [];
   const tagContainer = document.createElement("div");
   tagContainer.className = "tag-chip-container";
@@ -365,6 +373,10 @@ export function createQuestionRow({
   tagContainer.appendChild(tagInput);
 
   // 3. Single-Value Answer
+  const ansMicroLabel = document.createElement("span");
+  ansMicroLabel.className = "q-field-micro-label";
+  ansMicroLabel.textContent = "03 // SINGLE-VALUE ANSWER";
+
   const ansInput = document.createElement("input");
   ansInput.type = "text";
   ansInput.className = "q-answer-input";
@@ -378,8 +390,8 @@ export function createQuestionRow({
   solveHintHeader.className = "q-solve-hint-header";
 
   const solveHintLabel = document.createElement("span");
-  solveHintLabel.className = "q-solve-hint-label";
-  solveHintLabel.textContent = `4. Solve Hint (Mandatory — min ${MIN_HINT_CHARS} chars)`;
+  solveHintLabel.className = "q-field-micro-label";
+  solveHintLabel.textContent = `04 // SOLVE HINT (MIN ${MIN_HINT_CHARS} CHARS)`;
 
   const hintCounter = document.createElement("span");
   hintCounter.className = "q-hint-counter";
@@ -453,9 +465,12 @@ export function createQuestionRow({
     collapsedSummary.textContent = `— "${snippet}" [${tagsCount} ${tagLabel}] • ${statusText}`;
   };
 
+  cardBody.appendChild(stmtMicroLabel);
   cardBody.appendChild(stmtInput);
   cardBody.appendChild(latexPreviewBox);
+  cardBody.appendChild(tagsMicroLabel);
   cardBody.appendChild(tagContainer);
+  cardBody.appendChild(ansMicroLabel);
   cardBody.appendChild(ansInput);
   cardBody.appendChild(solveHintWrapper);
   cardBody.appendChild(errSpan);

@@ -198,6 +198,7 @@ export function checkFormValidation(refs) {
   });
 
   let duplicateFound = false;
+  let readyCount = 0;
 
   rowDetails.forEach((item) => {
     const {
@@ -346,6 +347,7 @@ export function checkFormValidation(refs) {
 
     const isRowReady =
       hasStmt && !isDup && hasTags && hasAns && hasValidHint;
+    if (isRowReady) readyCount++;
     row.dataset.valid = isRowReady ? "true" : "false";
     if (typeof row.updateCollapsedSummary === "function") {
       row.updateCollapsedSummary({
@@ -359,7 +361,20 @@ export function checkFormValidation(refs) {
   // Keep Generate button text static and clean at all times
   refs.btnGenerate.textContent = "GENERATE GOLDEN JSON ⚡";
 
-  if (missingRequirements.length > 0 || duplicateFound) {
+  const isAllValid = missingRequirements.length === 0 && !duplicateFound;
+
+  if (refs.stickyProgressPill) {
+    if (isAllValid) {
+      refs.stickyProgressPill.textContent =
+        "✅ 10 / 10 READY — SCROLL TO GENERATE";
+      refs.stickyProgressPill.classList.add("ready-all");
+    } else {
+      refs.stickyProgressPill.textContent = `⚡ MATRIX PROGRESS: ${readyCount} / ${MAX_QUESTIONS} READY`;
+      refs.stickyProgressPill.classList.remove("ready-all");
+    }
+  }
+
+  if (!isAllValid) {
     refs.btnGenerate.disabled = true;
     refs.btnGenerate.classList.remove("valid-ready");
     refs.validationStatusBox.textContent = `⚠️ Incomplete: ${missingRequirements.join(" • ")}`;

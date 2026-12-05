@@ -143,6 +143,16 @@ export function initExportActions(refs, state, draftSaver) {
     }, 1500);
   });
 
+  // Sticky Progress Pill Scroll Control
+  if (refs.stickyProgressPill) {
+    refs.stickyProgressPill.addEventListener("click", () => {
+      const target = refs.validationStatusBox.classList.contains("visible")
+        ? refs.validationStatusBox
+        : refs.btnGenerate;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
   // Regenerate Reset Control (Clears Saved Draft)
   refs.btnGenerateAgain.addEventListener("click", () => {
     if (draftSaver) {
@@ -155,6 +165,9 @@ export function initExportActions(refs, state, draftSaver) {
       refs.outputCard.style.display = "none";
       refs.codeOutput.textContent = "";
       refs.formSection.style.display = "block";
+      if (refs.stickyProgressPill) {
+        refs.stickyProgressPill.classList.remove("hidden");
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }, 300);
 

@@ -506,10 +506,22 @@ export function renderAppLayout(mountElement) {
     ]),
   ]);
 
+  const stickyProgressPill = el("button", {
+    id: "stickyProgressPill",
+    className: "sticky-progress-pill",
+    textContent: `⚡ MATRIX PROGRESS: 0 / ${MAX_QUESTIONS} READY`,
+    attributes: {
+      type: "button",
+      title: "Scroll to Validation & Generate Controls",
+      "aria-live": "polite",
+    },
+  });
+
   mountElement.appendChild(mainHeader);
   mountElement.appendChild(mainContainer);
   mountElement.appendChild(loaderOverlay);
   mountElement.appendChild(footer);
+  mountElement.appendChild(stickyProgressPill);
 
   return {
     mainHeader,
@@ -552,5 +564,6 @@ export function renderAppLayout(mountElement) {
     linearProgressBar,
     loaderStatusText,
     btnAbort,
+    stickyProgressPill,
   };
 }
