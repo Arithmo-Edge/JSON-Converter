@@ -1,0 +1,312 @@
+import {
+  CUSTOM_HUB_VALUE,
+  MAX_QUESTIONS,
+  MIN_HINT_CHARS,
+} from "../config/constants.js";
+import { cleanStatementText } from "./latexConverter.js";
+
+export function isCustomSegmentMode(hubEl) {
+  return hubEl.value.trim() === CUSTOM_HUB_VALUE;
+}
+
+export function getActiveSegmentElement(refs) {
+  return isCustomSegmentMode(refs.hub) ? refs.segmentCustom : refs.segmentSelect;
+}
+
+export function getActiveSegmentValue(refs) {
+  return getActiveSegmentElement(refs).value.trim();
+}
+
+export function syncSegmentMode(refs) {
+  const customMode = isCustomSegmentMode(refs.hub);
+
+  if (customMode) {
+    refs.segmentSelect.style.display = "none";
+    refs.segmentSelect.disabled = true;
+
+    refs.segmentCustom.style.display = "block";
+    refs.segmentCustom.disabled = false;
+
+    refs.segmentLabel.setAttribute("for", "segmentCustom");
+    refs.segmentHint.textContent = "(Enter Custom Tier / Championship)";
+    refs.errSegment.textContent = "Please enter a Custom Expert Segment.";
+  } else {
+    refs.segmentCustom.style.display = "none";
+    refs.segmentCustom.disabled = true;
+
+    refs.segmentSelect.style.display = "block";
+    refs.segmentSelect.disabled = false;
+
+    refs.segmentLabel.setAttribute("for", "segment");
+    refs.segmentHint.textContent = "(Select Difficulty Tier)";
+    refs.errSegment.textContent = "Please select an Expert Segment.";
+  }
+
+  const activeEl = getActiveSegmentElement(refs);
+  if (activeEl.classList.contains("invalid")) {
+    refs.errSegment.style.display = "block";
+  } else {
+    refs.errSegment.style.display = "none";
+  }
+}
+
+export function checkFormValidation(refs) {
+  const missingRequirements = [];
+
+  const hubValid = refs.hub.value.trim() !== "";
+  const customMode = isCustomSegmentMode(refs.hub);
+  const segmentValid = getActiveSegmentValue(refs) !== "";
+  const setIdValid = refs.setId.value.trim() !== "";
+
+  if (!hubValid) missingRequirements.push("Select Main Hub");
+  if (!segmentValid) {
+    missingRequirements.push(
+      customMode ? "Enter Custom Expert Segment" : "Select Expert Segment",
+    );
+  }
+  if (!setIdValid) missingRequirements.push("Enter Set ID");
+
+  const rows = Array.from(
+    refs.questionInputWrapper.querySelectorAll(".question-row"),
+  );
+  const totalRows = rows.length;
+
+  if (totalRows < MAX_QUESTIONS) {
+    const remaining = MAX_QUESTIONS - totalRows;
+    missingRequirements.push(
+      `Add ${remaining} more question${remaining === 1 ? "" : "s"} (${totalRows}/${MAX_QUESTIONS})`,
+    );
+  }
+
+  const statementFreq = {};
+  const rowDetails = rows.map((row, idx) => {
+    const stmtEl = row.querySelector(".q-statement-input");
+    const tagContainer = row.querySelector(".tag-chip-container");
+    const tagInput = row.querySelector(".tag-chip-input");
+    const ansEl = row.querySelector(".q-answer-input");
+    const solveHintEl = row.querySelector(".q-solve-hint-input");
+    const hintCounterEl = row.querySelector(".q-hint-counter");
+    const errEl = row.querySelector(".q-error");
+
+    const stmtVal = cleanStatementText(stmtEl.value);
+    const tagsArr = typeof row.getTags === "function" ? row.getTags() : [];
+    const tagPending = tagInput ? tagInput.value.trim() : "";
+    const ansVal = ansEl.value.trim();
+    const hintVal = solveHintEl.value.trim();
+
+    if (stmtVal !== "") {
+      const norm = stmtVal.toLowerCase();
+      statementFreq[norm] = (statementFreq[norm] || 0) + 1;
+    }
+
+    return {
+      qNum: idx + 1,
+      stmtEl,
+      tagContainer,
+      tagPending,
+      ansEl,
+      solveHintEl,
+      hintCounterEl,
+      errEl,
+      stmtVal,
+      tagsArr,
+      ansVal,
+      hintVal,
+    };
+  });
+
+  let duplicateFound = false;
+
+  rowDetails.forEach((item) => {
+    const {
+      qNum,
+      stmtEl,
+      tagContainer,
+      tagPending,
+      ansEl,
+      solveHintEl,
+      hintCounterEl,
+      errEl,
+      stmtVal,
+      tagsArr,
+      ansVal,
+      hintVal,
+    } = item;
+
+    const isDup = stmtVal !== "" && statementFreq[stmtVal.toLowerCase()] > 1;
+    if (isDup) duplicateFound = true;
+
+    const hasStmt = stmtVal !== "";
+    const hasTags = tagsArr.length > 0;
+    const hasAns = ansVal !== "";
+    const hintLen = hintVal.length;
+    const hasValidHint = hintLen >= MIN_HINT_CHARS;
+
+    const anyTouched =
+      hasStmt ||
+      hasTags ||
+      tagPending !== "" ||
+      hasAns ||
+      hintLen > 0 ||
+      stmtEl.dataset.touched === "true" ||
+      tagContainer.dataset.touched === "true" ||
+      ansEl.dataset.touched === "true" ||
+      solveHintEl.dataset.touched === "true";
+
+    // Statement input border state
+    if (!hasStmt) {
+      stmtEl.classList.remove("valid", "invalid");
+      if (anyTouched) stmtEl.classList.add("invalid");
+    } else if (isDup) {
+      stmtEl.classList.remove("valid");
+      stmtEl.classList.add("invalid");
+    } else {
+      stmtEl.classList.remove("invalid");
+      stmtEl.classList.add("valid");
+    }
+
+    // Tag chip container border state
+    if (hasTags) {
+      tagContainer.classList.remove("invalid");
+      tagContainer.classList.add("valid");
+    } else if (anyTouched || tagPending !== "") {
+      tagContainer.classList.remove("valid");
+      tagContainer.classList.add("invalid");
+    } else {
+      tagContainer.classList.remove("valid", "invalid");
+    }
+
+    // Answer input border state
+    if (hasAns) {
+      ansEl.classList.remove("invalid");
+      ansEl.classList.add("valid");
+    } else if (anyTouched) {
+      ansEl.classList.remove("valid");
+      ansEl.classList.add("invalid");
+    } else {
+      ansEl.classList.remove("valid", "invalid");
+    }
+
+    // Solve Hint live character counter & border state
+    hintCounterEl.textContent = hasValidHint
+      ? `${hintLen} / ${MIN_HINT_CHARS} min chars ✓`
+      : `${hintLen} / ${MIN_HINT_CHARS} min chars`;
+
+    if (hasValidHint) {
+      solveHintEl.classList.remove("invalid");
+      solveHintEl.classList.add("valid");
+      hintCounterEl.classList.remove("under-min");
+      hintCounterEl.classList.add("met-min");
+    } else {
+      solveHintEl.classList.remove("valid");
+      solveHintEl.classList.add("invalid");
+      hintCounterEl.classList.remove("met-min");
+      if (hintLen > 0 || anyTouched) {
+        hintCounterEl.classList.add("under-min");
+      } else {
+        hintCounterEl.classList.remove("under-min");
+      }
+    }
+
+    // Inline card error hint
+    const cardErrors = [];
+    if (isDup) {
+      cardErrors.push(
+        "Duplicate question statement detected. Each question must be unique.",
+      );
+    }
+    if (anyTouched && (!hasStmt || !hasTags || !hasAns)) {
+      const missingFields = [];
+      if (!hasStmt) missingFields.push("Statement");
+      if (!hasTags) {
+        missingFields.push(
+          "Problem Tags (press Space to add at least 1 pill)",
+        );
+      }
+      if (!hasAns) missingFields.push("Single-Value Answer");
+      cardErrors.push(`Required: ${missingFields.join(", ")}.`);
+    }
+    if ((anyTouched || hintLen > 0) && !hasValidHint) {
+      cardErrors.push(
+        `Solve Hint must be at least ${MIN_HINT_CHARS} characters (${hintLen}/${MIN_HINT_CHARS}).`,
+      );
+    }
+
+    if (cardErrors.length > 0) {
+      errEl.textContent = cardErrors.join(" ");
+      errEl.style.display = "block";
+    } else {
+      errEl.style.display = "none";
+    }
+
+    // Exact per-question missing items for the Red Validation Status Box
+    const qMissingParts = [];
+    if (!hasStmt) qMissingParts.push("Statement");
+    if (!hasTags) qMissingParts.push("Tags");
+    if (!hasAns) qMissingParts.push("Answer");
+
+    if (qMissingParts.length > 0) {
+      missingRequirements.push(
+        `Question #${qNum} ${qMissingParts.join(", ")} missing`,
+      );
+    }
+    if (!hasValidHint) {
+      missingRequirements.push(
+        hintLen === 0
+          ? `Question #${qNum} Solve Hint (min ${MIN_HINT_CHARS} chars)`
+          : `Question #${qNum} Solve Hint (${hintLen}/${MIN_HINT_CHARS} chars)`,
+      );
+    }
+    if (isDup) {
+      missingRequirements.push(`Question #${qNum} duplicate statement`);
+    }
+  });
+
+  // Keep Generate button text static and clean at all times
+  refs.btnGenerate.textContent = "GENERATE GOLDEN JSON ⚡";
+
+  if (missingRequirements.length > 0 || duplicateFound) {
+    refs.btnGenerate.disabled = true;
+    refs.btnGenerate.classList.remove("valid-ready");
+    refs.validationStatusBox.textContent = `⚠️ Incomplete: ${missingRequirements.join(" • ")}`;
+    refs.validationStatusBox.classList.add("visible");
+    return false;
+  }
+
+  // 100% of requirements satisfied
+  refs.validationStatusBox.classList.remove("visible");
+  refs.validationStatusBox.textContent = "";
+  refs.btnGenerate.disabled = false;
+  refs.btnGenerate.classList.add("valid-ready");
+  return true;
+}
+
+export function wireMetadataValidation(refs) {
+  const attachMetaValidation = (el, errSpan, isHub = false) => {
+    const handleMetaChange = () => {
+      if (isHub) {
+        syncSegmentMode(refs);
+      }
+      const valid = el.value.trim() !== "";
+      if (valid) {
+        el.classList.remove("invalid");
+        el.classList.add("valid");
+        if (errSpan) errSpan.style.display = "none";
+      } else {
+        el.classList.remove("valid");
+        el.classList.add("invalid");
+        if (errSpan) errSpan.style.display = "block";
+      }
+      checkFormValidation(refs);
+    };
+
+    el.addEventListener("input", handleMetaChange);
+    el.addEventListener("change", handleMetaChange);
+    el.addEventListener("blur", handleMetaChange);
+  };
+
+  attachMetaValidation(refs.hub, refs.errHub, true);
+  attachMetaValidation(refs.setId, refs.errSetId);
+  attachMetaValidation(refs.segmentSelect, refs.errSegment);
+  attachMetaValidation(refs.segmentCustom, refs.errSegment);
+}

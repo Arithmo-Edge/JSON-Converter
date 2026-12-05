@@ -107,7 +107,36 @@ Every compiled payload conforms to **Schema v1.2**:
 
 ---
 
-## 5. Credits & License
+## 5. Project Structure (Native ES Modules)
+
+The application is built with zero build tools or bundlers, using dynamic DOM rendering and clean Native ES Modules directly supported by modern browsers and GitHub Pages:
+
+```text
+JSON-Converter/
+├── index.html                      # Minimal entry point (SEO metadata, #app mount, ES module script)
+├── favicon.jpg                     # Application icon & social card image
+├── CSS/
+│   └── style.css                   # Cyberpunk dark & clean light theme styles
+├── JS/
+│   ├── main.js                     # Application entry point & bootstrapper
+│   ├── config/
+│   │   └── constants.js            # App constants (MAX_QUESTIONS, MIN_HINT_CHARS, hubs, segments, status pools)
+│   ├── ui/
+│   │   ├── layoutRenderer.js       # Dynamically builds Header, Mobile Drawer, Form Fieldsets, Output Card, Loader Overlay & Footer
+│   │   ├── questionCard.js         # Builds Question Cards, GitHub-style Tag Chip inputs, Solve Hint live counters & auto-reindexing
+│   │   └── themeAndNav.js          # Handles Light/Dark theme persistence & Mobile Hamburger drawer interactions
+│   ├── core/
+│   │   ├── validator.js            # Real-time form validation engine (metadata, conditional custom segment, tag chips, 60-char solve hints, duplicate detection & red status box)
+│   │   └── latexConverter.js       # Plain-math to LaTeX parser, whitespace sanitizer & filename helpers
+│   └── engine/
+│       ├── compiler.js             # 5-second dual-progress loader animation, abort protocol & Schema v1.2 JSON payload builder
+│       └── exportActions.js        # Clipboard copy, sanitized .json file download, Regenerate & Refresh All reset controls
+└── README.md                       # Application documentation
+```
+
+---
+
+## 6. Credits & License
 
 - **Author & Chief System Architect:** Rayaan Tasnim
 - **Ecosystem:** © Arithmo-Edge — *Powered by Olympiad Edge*
