@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const MAX_QUESTIONS = 10;
+  const MIN_SOLVE_HINT_CHARS = 60;
+  const CUSTOM_HUB_VALUE = "Custom Seasonal Championships";
 
   // Core Elements
   const form = document.getElementById("metaForm");
@@ -12,6 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const formSection = document.getElementById("formSection");
   const outputCard = document.getElementById("outputCard");
   const codeOutput = document.getElementById("codeOutput");
+
+  // Part-1 Conditional Segment Elements
+  const segmentSelect = document.getElementById("segment");
+  const segmentCustom = document.getElementById("segmentCustom");
+  const segmentLabel = document.getElementById("segmentLabel");
+  const segmentHint = document.getElementById("segmentHint");
+  const errSegment = document.getElementById("err-segment");
 
   // Part-2 Dynamic Question Builder Elements
   const questionInputWrapper = document.getElementById("questionInputWrapper");
@@ -34,7 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const metaInputs = {
     hub: document.getElementById("hub"),
-    segment: document.getElementById("segment"),
     set_id: document.getElementById("set_id"),
   };
 
@@ -68,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Converting plain math to LaTeX...",
       "Formatting exponent & root nodes...",
       "Validating single-value answers...",
-      "Checking duplicate statements...",
+      "Verifying solve_hint depth...",
     ],
     // Pool 4 (Second 4)
     [
@@ -159,7 +167,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. AUTO-LATEX CONVERSION & TAG PARSING HELPERS
+  // 2. CONDITIONAL SEGMENT MODE HELPERS
+  function isCustomSegmentMode() {
+    return metaInputs.hub.value.trim() === CUSTOM_HUB_VALUE;
+  }
+
+  function getActiveSegmentElement() {
+    return isCustomSegmentMode() ? segmentCustom : segmentSelect;
+  }
+
+  function getActiveSegmentValue() {
+    return getActiveSegmentElement().value.trim();
+  }
+
+  function syncSegmentMode() {
+    const customMode = isCustomSegmentMode();
+
+    if (customMode) {
+      segmentSelect.style.display = "none";
+      segmentSelect.disabled = true;
+
+      segmentCustom.style.display = "block";
+      segmentCustom.disabled = false;
+
+      segmentLabel.setAttribute("for", "segmentCustom");
+      segmentHint.textContent = "(Enter Custom Tier / Championship)";
+      errSegment.textContent = "Please enter a Custom Expert Segment.";
+    } else {
+      segmentCustom.style.display = "none";
+      segmentCustom.disabled = true;
+
+      segmentSelect.style.display = "block";
+      segmentSelect.disabled = false;
+
+      segmentLabel.setAttribute("for", "segment");
+      segmentHint.textContent = "(Select Difficulty Tier)";
+      errSegment.textContent = "Please select an Expert Segment.";
+    }
+
+    const activeEl = getActiveSegmentElement();
+    if (activeEl.classList.contains("invalid")) {
+      errSegment.style.display = "block";
+    } else {
+      errSegment.style.display = "none";
+    }
+  }
+
+  // 3. AUTO-LATEX CONVERSION HELPERS
   function convertPlainToLatex(plainStr) {
     if (!plainStr) return "";
     let tex = plainStr.trim();
@@ -197,15 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .trim();
   }
 
-  function parseTagsArray(rawTags) {
-    if (!rawTags) return [];
-    return rawTags
-      .split(",")
-      .map((t) => t.trim())
-      .filter((t) => t.length > 0);
-  }
-
-  // 3. DYNAMIC QUESTION ROW CREATION & AUTO-INDEXING ENGINE
+  // 4. DYNAMIC QUESTION ROW CREATION (WITH TAG CHIPS & SOLVE HINT)
   function createQuestionRow(allowRemove = true) {
     const row = document.createElement("div");
     row.className = "css-input-row question-row";
@@ -249,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
       headerBar.appendChild(removeBtn);
     }
 
+    // 1. Question Statement
     const stmtInput = document.createElement("textarea");
     stmtInput.className = "q-statement-input";
     stmtInput.placeholder =
@@ -256,32 +303,190 @@ document.addEventListener("DOMContentLoaded", () => {
     stmtInput.style.minHeight = "65px";
     stmtInput.style.marginBottom = "8px";
 
-    const tagsInput = document.createElement("input");
-    tagsInput.type = "text";
-    tagsInput.className = "q-tags-input";
-    tagsInput.placeholder =
-      "2. Problem Tags (Comma-separated, e.g. Modular Arithmetic, Pigeonhole Principle)";
-    tagsInput.style.marginBottom = "8px";
+    // 2. GitHub-Style Interactive Tag Chips Container
+    const tags = [];
+    const tagContainer = document.createElement("div");
+    tagContainer.className = "tag-chip-container";
 
+    const tagInput = document.createElement("input");
+    tagInput.type = "text";
+    tagInput.className = "tag-chip-input";
+    tagInput.placeholder =
+      "2. Problem Tags (Type a tag word and press Space to add pill...)";
+
+    const renderTags = () => {
+      tagContainer.querySelectorAll(".tag-chip").forEach((el) => el.remove());
+
+      tags.forEach((tag, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "tag-chip";
+
+        const chipLabel = document.createElement("span");
+        chipLabel.textContent = tag;
+
+        const chipRemove = document.createElement("button");
+        chipRemove.type = "button";
+        chipRemove.className = "tag-chip-remove";
+        chipRemove.title = `Remove ${tag}`;
+        chipRemove.setAttribute("aria-label", `Remove tag ${tag}`);
+        chipRemove.textContent = "×";
+
+        chipRemove.addEventListener("click", (e) => {
+          e.stopPropagation();
+          tags.splice(idx, 1);
+          tagContainer.dataset.touched = "true";
+          renderTags();
+          tagInput.focus();
+          checkFormValidation();
+        });
+
+        chip.appendChild(chipLabel);
+        chip.appendChild(chipRemove);
+        tagContainer.insertBefore(chip, tagInput);
+      });
+
+      tagInput.placeholder =
+        tags.length > 0
+          ? "Add another tag (Space)..."
+          : "2. Problem Tags (Type a tag word and press Space to add pill...)";
+    };
+
+    const addTagsFromRaw = (raw) => {
+      const candidates = raw
+        .split(/\s+/)
+        .map((t) => t.trim())
+        .filter((t) => t.length > 0);
+
+      let added = false;
+      candidates.forEach((candidate) => {
+        const isDuplicate = tags.some(
+          (existing) => existing.toLowerCase() === candidate.toLowerCase(),
+        );
+        if (!isDuplicate) {
+          tags.push(candidate);
+          added = true;
+        }
+      });
+
+      if (added) {
+        renderTags();
+      }
+      return added;
+    };
+
+    tagContainer.addEventListener("click", () => {
+      tagInput.focus();
+    });
+
+    tagInput.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        const trimmed = tagInput.value.trim();
+        if (trimmed.length > 0) {
+          addTagsFromRaw(trimmed);
+          tagInput.value = "";
+        } else {
+          tagInput.value = "";
+        }
+        tagContainer.dataset.touched = "true";
+        checkFormValidation();
+      } else if (
+        e.key === "Backspace" &&
+        tagInput.value === "" &&
+        tags.length > 0
+      ) {
+        tags.pop();
+        tagContainer.dataset.touched = "true";
+        renderTags();
+        checkFormValidation();
+      }
+    });
+
+    tagInput.addEventListener("input", () => {
+      if (/\s$/.test(tagInput.value)) {
+        const trimmed = tagInput.value.trim();
+        if (trimmed.length > 0) {
+          addTagsFromRaw(trimmed);
+        }
+        tagInput.value = "";
+        tagContainer.dataset.touched = "true";
+      }
+      checkFormValidation();
+    });
+
+    tagInput.addEventListener("blur", () => {
+      tagContainer.dataset.touched = "true";
+      checkFormValidation();
+    });
+
+    tagContainer.appendChild(tagInput);
+
+    // Expose tag getter on row element
+    row.getTags = () => [...tags];
+
+    // 3. Single-Value Answer
     const ansInput = document.createElement("input");
     ansInput.type = "text";
     ansInput.className = "q-answer-input";
     ansInput.placeholder = "3. Single-Value Answer (e.g., 78)";
 
+    // 4. Mandatory Solve Hint (Minimum 60 Characters)
+    const solveHintWrapper = document.createElement("div");
+    solveHintWrapper.className = "q-solve-hint-wrapper";
+
+    const solveHintHeader = document.createElement("div");
+    solveHintHeader.className = "q-solve-hint-header";
+
+    const solveHintLabel = document.createElement("span");
+    solveHintLabel.className = "q-solve-hint-label";
+    solveHintLabel.textContent = "4. Solve Hint (Mandatory — min 60 chars)";
+
+    const hintCounter = document.createElement("span");
+    hintCounter.className = "q-hint-counter";
+    hintCounter.textContent = `0 / ${MIN_SOLVE_HINT_CHARS} min chars`;
+
+    solveHintHeader.appendChild(solveHintLabel);
+    solveHintHeader.appendChild(hintCounter);
+
+    const solveHintInput = document.createElement("textarea");
+    solveHintInput.className = "q-solve-hint-input";
+    solveHintInput.placeholder =
+      "4. Solve Hint (Explain the key insight or approach to solve this problem — minimum 60 characters)";
+
+    solveHintWrapper.appendChild(solveHintHeader);
+    solveHintWrapper.appendChild(solveHintInput);
+
     const errSpan = document.createElement("span");
     errSpan.className = "error-msg q-error";
     errSpan.textContent =
-      "Statement, Problem Tags, and Answer are required (no duplicate statements).";
+      "Statement, Problem Tags, Answer, and Solve Hint (min 60 chars) are required.";
 
-    [stmtInput, tagsInput, ansInput].forEach((el) => {
-      el.addEventListener("input", checkFormValidation);
-      el.addEventListener("blur", checkFormValidation);
+    [stmtInput, ansInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        el.dataset.touched = "true";
+        checkFormValidation();
+      });
+      el.addEventListener("blur", () => {
+        el.dataset.touched = "true";
+        checkFormValidation();
+      });
+    });
+
+    solveHintInput.addEventListener("input", () => {
+      solveHintInput.dataset.touched = "true";
+      checkFormValidation();
+    });
+
+    solveHintInput.addEventListener("blur", () => {
+      solveHintInput.dataset.touched = "true";
+      checkFormValidation();
     });
 
     row.appendChild(headerBar);
     row.appendChild(stmtInput);
-    row.appendChild(tagsInput);
+    row.appendChild(tagContainer);
     row.appendChild(ansInput);
+    row.appendChild(solveHintWrapper);
     row.appendChild(errSpan);
 
     return row;
@@ -332,16 +537,21 @@ document.addEventListener("DOMContentLoaded", () => {
     checkFormValidation();
   });
 
-  // 4. GLOBAL FORM VALIDATION & DYNAMIC RED VALIDATION NOTICE BOX ENGINE
+  // 5. GLOBAL FORM VALIDATION & DYNAMIC RED VALIDATION NOTICE BOX ENGINE
   function checkFormValidation() {
     const missingRequirements = [];
 
     const hubValid = metaInputs.hub.value.trim() !== "";
-    const segmentValid = metaInputs.segment.value.trim() !== "";
+    const customMode = isCustomSegmentMode();
+    const segmentValid = getActiveSegmentValue() !== "";
     const setIdValid = metaInputs.set_id.value.trim() !== "";
 
     if (!hubValid) missingRequirements.push("Select Main Hub");
-    if (!segmentValid) missingRequirements.push("Select Expert Segment");
+    if (!segmentValid) {
+      missingRequirements.push(
+        customMode ? "Enter Custom Expert Segment" : "Select Expert Segment",
+      );
+    }
     if (!setIdValid) missingRequirements.push("Enter Set ID");
 
     const rows = Array.from(
@@ -359,14 +569,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const statementFreq = {};
     const rowDetails = rows.map((row, idx) => {
       const stmtEl = row.querySelector(".q-statement-input");
-      const tagsEl = row.querySelector(".q-tags-input");
+      const tagContainer = row.querySelector(".tag-chip-container");
+      const tagInput = row.querySelector(".tag-chip-input");
       const ansEl = row.querySelector(".q-answer-input");
+      const solveHintEl = row.querySelector(".q-solve-hint-input");
+      const hintCounterEl = row.querySelector(".q-hint-counter");
       const errEl = row.querySelector(".q-error");
 
       const stmtVal = cleanStatementText(stmtEl.value);
-      const tagsRaw = tagsEl.value.trim();
-      const tagsArr = parseTagsArray(tagsRaw);
+      const tagsArr = typeof row.getTags === "function" ? row.getTags() : [];
+      const tagPending = tagInput ? tagInput.value.trim() : "";
       const ansVal = ansEl.value.trim();
+      const hintVal = solveHintEl.value.trim();
 
       if (stmtVal !== "") {
         const norm = stmtVal.toLowerCase();
@@ -376,13 +590,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return {
         qNum: idx + 1,
         stmtEl,
-        tagsEl,
+        tagContainer,
+        tagPending,
         ansEl,
+        solveHintEl,
+        hintCounterEl,
         errEl,
         stmtVal,
-        tagsRaw,
         tagsArr,
         ansVal,
+        hintVal,
       };
     });
 
@@ -392,25 +609,42 @@ document.addEventListener("DOMContentLoaded", () => {
       const {
         qNum,
         stmtEl,
-        tagsEl,
+        tagContainer,
+        tagPending,
         ansEl,
+        solveHintEl,
+        hintCounterEl,
         errEl,
         stmtVal,
-        tagsRaw,
         tagsArr,
         ansVal,
+        hintVal,
       } = item;
+
       const isDup = stmtVal !== "" && statementFreq[stmtVal.toLowerCase()] > 1;
       if (isDup) duplicateFound = true;
 
       const hasStmt = stmtVal !== "";
       const hasTags = tagsArr.length > 0;
       const hasAns = ansVal !== "";
-      const anyTouched = hasStmt || tagsRaw !== "" || hasAns;
+      const hintLen = hintVal.length;
+      const hasValidHint = hintLen >= MIN_SOLVE_HINT_CHARS;
+
+      const anyTouched =
+        hasStmt ||
+        hasTags ||
+        tagPending !== "" ||
+        hasAns ||
+        hintLen > 0 ||
+        stmtEl.dataset.touched === "true" ||
+        tagContainer.dataset.touched === "true" ||
+        ansEl.dataset.touched === "true" ||
+        solveHintEl.dataset.touched === "true";
 
       // Statement input border state
       if (!hasStmt) {
         stmtEl.classList.remove("valid", "invalid");
+        if (anyTouched) stmtEl.classList.add("invalid");
       } else if (isDup) {
         stmtEl.classList.remove("valid");
         stmtEl.classList.add("invalid");
@@ -419,33 +653,72 @@ document.addEventListener("DOMContentLoaded", () => {
         stmtEl.classList.add("valid");
       }
 
-      // Tags input border state
-      if (tagsRaw === "") {
-        tagsEl.classList.remove("valid", "invalid");
-      } else if (!hasTags) {
-        tagsEl.classList.remove("valid");
-        tagsEl.classList.add("invalid");
+      // Tag chip container border state
+      if (hasTags) {
+        tagContainer.classList.remove("invalid");
+        tagContainer.classList.add("valid");
+      } else if (anyTouched || tagPending !== "") {
+        tagContainer.classList.remove("valid");
+        tagContainer.classList.add("invalid");
       } else {
-        tagsEl.classList.remove("invalid");
-        tagsEl.classList.add("valid");
+        tagContainer.classList.remove("valid", "invalid");
       }
 
       // Answer input border state
-      if (!hasAns) {
-        ansEl.classList.remove("valid", "invalid");
-      } else {
+      if (hasAns) {
         ansEl.classList.remove("invalid");
         ansEl.classList.add("valid");
+      } else if (anyTouched) {
+        ansEl.classList.remove("valid");
+        ansEl.classList.add("invalid");
+      } else {
+        ansEl.classList.remove("valid", "invalid");
+      }
+
+      // Solve Hint live character counter & border state
+      hintCounterEl.textContent = hasValidHint
+        ? `${hintLen} / ${MIN_SOLVE_HINT_CHARS} min chars ✓`
+        : `${hintLen} / ${MIN_SOLVE_HINT_CHARS} min chars`;
+
+      if (hasValidHint) {
+        solveHintEl.classList.remove("invalid");
+        solveHintEl.classList.add("valid");
+        hintCounterEl.classList.remove("under-min");
+        hintCounterEl.classList.add("met-min");
+      } else {
+        solveHintEl.classList.remove("valid");
+        solveHintEl.classList.add("invalid");
+        hintCounterEl.classList.remove("met-min");
+        if (hintLen > 0 || anyTouched) {
+          hintCounterEl.classList.add("under-min");
+        } else {
+          hintCounterEl.classList.remove("under-min");
+        }
       }
 
       // Inline card error hint
+      const cardErrors = [];
       if (isDup) {
-        errEl.textContent =
-          "Duplicate question statement detected. Each question must be unique.";
-        errEl.style.display = "block";
-      } else if (anyTouched && (!hasStmt || !hasTags || !hasAns)) {
-        errEl.textContent =
-          "Statement, Problem Tags, and Single-Value Answer are all required.";
+        cardErrors.push(
+          "Duplicate question statement detected. Each question must be unique.",
+        );
+      }
+      if (anyTouched && (!hasStmt || !hasTags || !hasAns)) {
+        const missingFields = [];
+        if (!hasStmt) missingFields.push("Statement");
+        if (!hasTags)
+          missingFields.push("Problem Tags (press Space to add at least 1 pill)");
+        if (!hasAns) missingFields.push("Single-Value Answer");
+        cardErrors.push(`Required: ${missingFields.join(", ")}.`);
+      }
+      if ((anyTouched || hintLen > 0) && !hasValidHint) {
+        cardErrors.push(
+          `Solve Hint must be at least ${MIN_SOLVE_HINT_CHARS} characters (${hintLen}/${MIN_SOLVE_HINT_CHARS}).`,
+        );
+      }
+
+      if (cardErrors.length > 0) {
+        errEl.textContent = cardErrors.join(" ");
         errEl.style.display = "block";
       } else {
         errEl.style.display = "none";
@@ -460,6 +733,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (qMissingParts.length > 0) {
         missingRequirements.push(
           `Question #${qNum} ${qMissingParts.join(", ")} missing`,
+        );
+      }
+      if (!hasValidHint) {
+        missingRequirements.push(
+          hintLen === 0
+            ? `Question #${qNum} Solve Hint (min ${MIN_SOLVE_HINT_CHARS} chars)`
+            : `Question #${qNum} Solve Hint (${hintLen}/${MIN_SOLVE_HINT_CHARS} chars)`,
         );
       }
       if (isDup) {
@@ -486,11 +766,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
-  Object.keys(metaInputs).forEach((key) => {
-    const el = metaInputs[key];
-    const errSpan = document.getElementById(`err-${key}`);
-
+  // Metadata Event Wiring (Hub, Conditional Segment, Set ID)
+  const attachMetaValidation = (el, errSpan, isHub = false) => {
     const handleMetaChange = () => {
+      if (isHub) {
+        syncSegmentMode();
+      }
       const valid = el.value.trim() !== "";
       if (valid) {
         el.classList.remove("invalid");
@@ -507,9 +788,14 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("input", handleMetaChange);
     el.addEventListener("change", handleMetaChange);
     el.addEventListener("blur", handleMetaChange);
-  });
+  };
 
-  // 5. GENERATE GOLDEN JSON SUBMISSION & CONFIRMATION EVENT INTERCEPTOR
+  attachMetaValidation(metaInputs.hub, document.getElementById("err-hub"), true);
+  attachMetaValidation(metaInputs.set_id, document.getElementById("err-set_id"));
+  attachMetaValidation(segmentSelect, errSegment);
+  attachMetaValidation(segmentCustom, errSegment);
+
+  // 6. GENERATE GOLDEN JSON SUBMISSION & CONFIRMATION EVENT INTERCEPTOR
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -548,7 +834,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   });
 
-  // 6. ABORT PROTOCOL
+  // 7. ABORT PROTOCOL
   btnAbort.addEventListener("click", () => {
     if (!isGenerating) return;
 
@@ -566,7 +852,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function executeSuccessfulCompilation() {
     loaderOverlay.classList.remove("active");
 
-    const segmentVal = metaInputs.segment.value.trim();
+    const segmentVal = getActiveSegmentValue();
     const setIdVal = metaInputs.set_id.value.trim();
     const hubVal = metaInputs.hub.value.trim();
 
@@ -578,8 +864,11 @@ document.addEventListener("DOMContentLoaded", () => {
         row.querySelector(".q-statement-input").value,
       );
       const latexStmt = convertPlainToLatex(plainStmt);
-      const tagsArr = parseTagsArray(row.querySelector(".q-tags-input").value);
+      const tagsArr = typeof row.getTags === "function" ? row.getTags() : [];
       const ansVal = row.querySelector(".q-answer-input").value.trim();
+      const solveHintVal = row
+        .querySelector(".q-solve-hint-input")
+        .value.trim();
 
       return {
         q_index: idx + 1,
@@ -587,6 +876,7 @@ document.addEventListener("DOMContentLoaded", () => {
         statement_latex: latexStmt,
         tags: tagsArr,
         answer: ansVal,
+        solve_hint: solveHintVal,
       };
     });
 
@@ -604,8 +894,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const sanitizePart = (str) =>
-      str.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_\-]/g, "");
-    lastGeneratedFilename = `${sanitizePart(segmentVal)} ${sanitizePart(hubVal)} ${sanitizePart(setIdVal)}.json`;
+      str
+        .trim()
+        .replace(/\s+/g, "_")
+        .replace(/[^a-zA-Z0-9_\-]/g, "")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "") || "Custom";
+
+    lastGeneratedFilename = `${sanitizePart(segmentVal)}_${sanitizePart(hubVal)}_${sanitizePart(setIdVal)}.json`;
 
     const compiledJson = JSON.stringify(goldenPayload, null, 2);
     codeOutput.textContent = compiledJson;
@@ -624,19 +920,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 500);
   }
 
-  // 7. REAL-TIME REFRESH INTEGRATION & ALERT MESSAGE
+  // 8. REAL-TIME REFRESH INTEGRATION & ALERT MESSAGE
   btnRefreshAll.addEventListener("click", () => {
-    const hasMetaValue = Object.values(metaInputs).some(
-      (el) => el.value.trim() !== "",
-    );
+    const hasMetaValue =
+      metaInputs.hub.value.trim() !== "" ||
+      metaInputs.set_id.value.trim() !== "" ||
+      segmentSelect.value.trim() !== "" ||
+      segmentCustom.value.trim() !== "";
+
     const rows = Array.from(
       questionInputWrapper.querySelectorAll(".question-row"),
     );
     const hasQuestionValue = rows.some(
       (r) =>
         r.querySelector(".q-statement-input").value.trim() !== "" ||
-        r.querySelector(".q-tags-input").value.trim() !== "" ||
-        r.querySelector(".q-answer-input").value.trim() !== "",
+        (typeof r.getTags === "function" && r.getTags().length > 0) ||
+        r.querySelector(".tag-chip-input").value.trim() !== "" ||
+        r.querySelector(".q-answer-input").value.trim() !== "" ||
+        r.querySelector(".q-solve-hint-input").value.trim() !== "",
     );
 
     if (!hasMetaValue && !hasQuestionValue && rows.length === 1) return;
@@ -646,10 +947,17 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     if (!refreshConfirmed) return;
 
-    Object.values(metaInputs).forEach((el) => {
-      el.value = "";
-      el.classList.remove("valid", "invalid");
-    });
+    metaInputs.hub.value = "";
+    metaInputs.hub.classList.remove("valid", "invalid");
+    metaInputs.set_id.value = "";
+    metaInputs.set_id.classList.remove("valid", "invalid");
+
+    segmentSelect.value = "";
+    segmentSelect.classList.remove("valid", "invalid");
+    segmentCustom.value = "";
+    segmentCustom.classList.remove("valid", "invalid");
+    syncSegmentMode();
+
     document
       .querySelectorAll(".error-msg")
       .forEach((msg) => (msg.style.display = "none"));
@@ -668,7 +976,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1500);
   });
 
-  // 8. COPY TO CLIPBOARD UTILITY
+  // 9. COPY TO CLIPBOARD UTILITY
   btnCopy.addEventListener("click", () => {
     const rawText = codeOutput.textContent;
     if (!rawText) return;
@@ -689,7 +997,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 9. DOWNLOAD .JSON UTILITY WITH EXACT FILENAME FORMAT
+  // 10. DOWNLOAD .JSON UTILITY WITH EXACT FILENAME FORMAT
   btnDownloadJson.addEventListener("click", () => {
     const rawJson = codeOutput.textContent;
     if (!rawJson) return;
@@ -713,7 +1021,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1500);
   });
 
-  // 10. REGENERATE RESET CONTROL
+  // 11. REGENERATE RESET CONTROL
   btnGenerateAgain.addEventListener("click", () => {
     outputCard.classList.remove("visible");
     setTimeout(() => {
@@ -727,6 +1035,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Initial UI Setup
+  syncSegmentMode();
   initializeQuestions();
   checkFormValidation();
 });

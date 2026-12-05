@@ -312,16 +312,24 @@
                 <option value="Mixed Mathematical Olympiad">
                   Mixed Mathematical Olympiad
                 </option>
+                <option value="Sunday Grand Contest">
+                  Sunday Grand Contest
+                </option>
+                <option value="Custom Seasonal Championships">
+                  Custom Seasonal Championships
+                </option>
               </select>
               <span class="error-msg" id="err-hub"
                 >Please select a Main Hub.</span
               >
             </div>
 
-            <div class="input-group">
-              <label for="segment">
+            <div class="input-group" id="segmentGroup">
+              <label for="segment" id="segmentLabel">
                 Expert Segment
-                <span class="hint">(Select Difficulty Tier)</span>
+                <span class="hint" id="segmentHint"
+                  >(Select Difficulty Tier)</span
+                >
               </label>
               <select id="segment" required>
                 <option value="">-- Select Expert Segment --</option>
@@ -334,6 +342,14 @@
                 <option value="Segment_3_Vanguard">Segment 3 : Vanguard</option>
                 <option value="Segment_4_Apex">Segment 4 : Apex</option>
               </select>
+              <input
+                type="text"
+                id="segmentCustom"
+                class="custom-segment-input"
+                placeholder="Enter Custom Segment / Championship Tier (e.g., Winter Invitational 2026)"
+                style="display: none"
+                disabled
+              />
               <span class="error-msg" id="err-segment"
                 >Please select an Expert Segment.</span
               >
