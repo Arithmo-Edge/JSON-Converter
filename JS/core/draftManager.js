@@ -67,13 +67,27 @@ export function loadDraft() {
   }
 }
 
-export function updateDraftBadges(draftBadges, hasDraft, pulse = false) {
+const SAVING_INDICATOR_MS = 1000;
+
+export function updateDraftBadges(draftBadges, stateOrHasDraft, pulse = false) {
   if (!draftBadges) return;
   draftBadges.forEach((badge) => {
-    badge.classList.toggle("has-draft", Boolean(hasDraft));
+    if (stateOrHasDraft === "saving") {
+      clearTimeout(badge._pulseTimer);
+      badge.classList.remove("has-draft", "saved-pulse");
+      badge.classList.add("saving");
+      if (badge.textContent !== "SAVING... ⏳") {
+        badge.textContent = "SAVING... ⏳";
+      }
+      return;
+    }
+
+    const hasDraft = Boolean(stateOrHasDraft);
+    badge.classList.remove("saving");
+    badge.classList.toggle("has-draft", hasDraft);
     badge.textContent = hasDraft ? "DRAFT SAVED 💾" : "NO DRAFT 💾";
 
-    if (pulse) {
+    if (pulse && hasDraft) {
       badge.classList.remove("saved-pulse");
       // Force reflow so rapid saves re-trigger the pulse
       void badge.offsetWidth;
@@ -82,6 +96,9 @@ export function updateDraftBadges(draftBadges, hasDraft, pulse = false) {
       badge._pulseTimer = setTimeout(() => {
         badge.classList.remove("saved-pulse");
       }, 1200);
+    } else {
+      clearTimeout(badge._pulseTimer);
+      badge.classList.remove("saved-pulse");
     }
   });
 }
@@ -99,29 +116,70 @@ export function clearDraft(refs) {
 
 export function createDraftSaver(refs) {
   let debounceTimer = null;
+  let savingDisplayTimer = null;
+
+  const persistDraft = () => {
+    const draft = collectDraftData(refs);
+    if (!isDraftNonEmpty(draft)) {
+      try {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        // Ignore storage quota / privacy errors
+      }
+      return false;
+    }
+
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const cancelPendingSave = () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = null;
+    clearTimeout(savingDisplayTimer);
+    savingDisplayTimer = null;
+  };
 
   const saveNow = () => {
+    cancelPendingSave();
+    const saved = persistDraft();
+    if (saved) {
+      updateDraftBadges(refs.draftBadges, true, true);
+    } else {
+      updateDraftBadges(refs.draftBadges, false, false);
+    }
+  };
+
+  const scheduleSave = () => {
+    clearTimeout(debounceTimer);
+    clearTimeout(savingDisplayTimer);
+
     const draft = collectDraftData(refs);
     if (!isDraftNonEmpty(draft)) {
       clearDraft(refs);
       return;
     }
 
-    try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-      updateDraftBadges(refs.draftBadges, true, true);
-    } catch {
-      // Ignore storage errors
-    }
-  };
+    updateDraftBadges(refs.draftBadges, "saving", false);
 
-  const scheduleSave = () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(saveNow, DRAFT_DEBOUNCE_MS);
-  };
+    debounceTimer = setTimeout(() => {
+      debounceTimer = null;
+      persistDraft();
+    }, DRAFT_DEBOUNCE_MS);
 
-  const cancelPendingSave = () => {
-    clearTimeout(debounceTimer);
+    savingDisplayTimer = setTimeout(() => {
+      savingDisplayTimer = null;
+      const saved = persistDraft();
+      if (saved) {
+        updateDraftBadges(refs.draftBadges, true, true);
+      } else {
+        updateDraftBadges(refs.draftBadges, false, false);
+      }
+    }, SAVING_INDICATOR_MS);
   };
 
   return {

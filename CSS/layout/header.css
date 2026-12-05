@@ -72,6 +72,30 @@ header {
   opacity: 0.72;
 }
 
+@keyframes draftSavingPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+  }
+}
+
+.draft-badge.saving {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  opacity: 1;
+  animation: draftSavingPulse 0.9s ease-in-out infinite;
+}
+
+body.light-theme .draft-badge.saving {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
 .draft-badge.has-draft {
   border-color: rgba(16, 185, 129, 0.45);
   background: rgba(16, 185, 129, 0.08);
