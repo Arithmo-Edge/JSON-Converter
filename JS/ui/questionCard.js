@@ -222,7 +222,7 @@ export function createQuestionRow({
   // 1. Question Statement
   const stmtMicroLabel = document.createElement("span");
   stmtMicroLabel.className = "q-field-micro-label q-field-micro-label--first";
-  stmtMicroLabel.textContent = "01 // QUESTION STATEMENT";
+  stmtMicroLabel.textContent = "01: QUESTION STATEMENT";
 
   const stmtInput = document.createElement("textarea");
   stmtInput.className = "q-statement-input";
@@ -253,7 +253,7 @@ export function createQuestionRow({
   // 2. GitHub-Style Interactive Tag Chips Container
   const tagsMicroLabel = document.createElement("span");
   tagsMicroLabel.className = "q-field-micro-label";
-  tagsMicroLabel.textContent = "02 // PROBLEM TAGS (PRESS SPACE TO ADD)";
+  tagsMicroLabel.textContent = "02: PROBLEM TAGS (PRESS SPACE TO ADD)";
 
   const tags = [];
   const tagContainer = document.createElement("div");
@@ -375,7 +375,7 @@ export function createQuestionRow({
   // 3. Single-Value Answer
   const ansMicroLabel = document.createElement("span");
   ansMicroLabel.className = "q-field-micro-label";
-  ansMicroLabel.textContent = "03 // SINGLE-VALUE ANSWER";
+  ansMicroLabel.textContent = "03: SINGLE-VALUE ANSWER";
 
   const ansInput = document.createElement("input");
   ansInput.type = "text";
@@ -391,7 +391,7 @@ export function createQuestionRow({
 
   const solveHintLabel = document.createElement("span");
   solveHintLabel.className = "q-field-micro-label";
-  solveHintLabel.textContent = `04 // SOLVE HINT (MIN ${MIN_HINT_CHARS} CHARS)`;
+  solveHintLabel.textContent = `04: SOLVE HINT (MIN ${MIN_HINT_CHARS} CHARS)`;
 
   const hintCounter = document.createElement("span");
   hintCounter.className = "q-hint-counter";
